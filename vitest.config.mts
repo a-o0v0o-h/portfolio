@@ -10,6 +10,8 @@ export default defineConfig({
   },
   test: {
     environment: 'node',
+    // テストを書くまでは 0 件でも npm run check を通す
+    passWithNoTests: true,
     restoreMocks: true,
     unstubEnvs: true,
   },
