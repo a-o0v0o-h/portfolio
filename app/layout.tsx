@@ -23,10 +23,7 @@ const kosugiMaru = Kosugi_Maru({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: 'はらちゃん｜ポートフォリオ',
-    template: '%s｜はらちゃん',
-  },
+  title: 'はらちゃん｜ポートフォリオ',
   description: 'はらちゃんの自己紹介と、これまでに作ったもの。',
 };
 
