@@ -21,14 +21,14 @@ export const ProfileSection = () => {
         </div>
         {/* 大きく外へ出すと狭い画面で横にはみ出すので、PC の大きさにするのは lg から。
             白い地は写真の後ろにひとまわり大きく置き、写真を切らずに形をずらして変える */}
-        <div className="absolute -top-3 -right-3 size-28 lg:-top-12 lg:-right-12 lg:size-46">
-          <div className="absolute -inset-2 animate-morph rounded-blob border border-glass-line bg-frame motion-reduce:animate-none" />
+        <div className="absolute -top-4 -right-4 size-30 lg:-top-13 lg:-right-13 lg:size-48">
+          <div className="absolute -inset-1 animate-morph rounded-blob border border-glass-line bg-frame motion-reduce:animate-none" />
           <Image
             src="/images/profile.jpg"
             alt="くまのぬいぐるみの写真"
-            width={184}
-            height={184}
-            sizes="(min-width: 1024px) 184px, 112px"
+            width={192}
+            height={192}
+            sizes="(min-width: 1024px) 192px, 120px"
             loading="eager"
             className="relative size-full animate-morph-alt rounded-blob object-cover motion-reduce:animate-none"
           />
