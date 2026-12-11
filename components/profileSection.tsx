@@ -19,7 +19,8 @@ export const ProfileSection = () => {
           </h1>
           <p className={labelClassName}>{profile.title}</p>
         </div>
-        {/* 大きく外へ出すと狭い画面で横にはみ出すので、PC の大きさにするのは lg から */}
+        {/* 大きく外へ出すと狭い画面で横にはみ出すので、PC の大きさにするのは lg から。
+            枠と写真は周期と向きを変えて、形がそろわずにずれ続けるようにする */}
         <div className="absolute -top-5 -right-5 size-32 animate-morph overflow-hidden rounded-blob border border-glass-line bg-frame p-2 motion-reduce:animate-none lg:-top-14 lg:-right-14 lg:size-50">
           <Image
             src="/images/profile.jpg"
@@ -28,7 +29,7 @@ export const ProfileSection = () => {
             height={200}
             sizes="(min-width: 1024px) 200px, 128px"
             loading="eager"
-            className="size-full animate-morph rounded-blob object-cover motion-reduce:animate-none"
+            className="size-full animate-morph-alt rounded-blob object-cover motion-reduce:animate-none"
           />
         </div>
         <dl className="flex flex-col">
