@@ -110,6 +110,10 @@
   );
 }
 
+@utility grid-cols-label {
+  grid-template-columns: 88px 1fr;
+}
+
 @layer base {
   body {
     font-synthesis: none;

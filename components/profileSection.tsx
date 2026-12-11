@@ -3,7 +3,7 @@ import { GlassCard } from '@/components/glassCard';
 import { profile } from '@/data/profile';
 
 const rowClassName =
-  'grid grid-cols-[88px_1fr] items-baseline gap-3 border-t border-dashed border-divider py-3 first:border-t-0 first:pt-0 last:pb-0';
+  'grid grid-cols-label items-baseline gap-3 border-t border-dashed border-divider py-3 first:border-t-0 first:pt-0 last:pb-0';
 const labelClassName = 'text-small tracking-label text-text-sub';
 
 export const ProfileSection = () => {

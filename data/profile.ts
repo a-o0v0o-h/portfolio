@@ -1,16 +1,4 @@
-type Fact = {
-  label: string;
-  value: string;
-};
-
-type Profile = {
-  name: string;
-  title: string;
-  facts: Fact[];
-  likes: string[];
-};
-
-export const profile: Profile = {
+export const profile = {
   name: 'はらちゃん',
   title: 'エンジニア',
   facts: [
