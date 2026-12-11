@@ -1,26 +1,45 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Kosugi_Maru } from 'next/font/google';
+import localFont from 'next/font/local';
+
+import { LatteBackground } from '@/components/latteBackground';
+
 import './globals.css';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
+// next/font/google だと日本語の字も入り、日本語まで Zen Kaku Gothic New になるため、英字の分のファイルだけを置いて読む
+const zenKakuGothicNew = localFont({
+  variable: '--font-zen-kaku-gothic-new',
+  src: [
+    { path: '../fonts/zenKakuGothicNewLatin400.woff2', weight: '400' },
+    { path: '../fonts/zenKakuGothicNewLatin500.woff2', weight: '500' },
+    { path: '../fonts/zenKakuGothicNewLatin700.woff2', weight: '700' },
+  ],
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const kosugiMaru = Kosugi_Maru({
+  variable: '--font-kosugi-maru',
+  weight: '400',
   subsets: ['latin'],
 });
 
 export const metadata: Metadata = {
-  title: 'はらちゃんのポートフォリオ',
+  title: {
+    default: 'はらちゃん｜ポートフォリオ',
+    template: '%s｜はらちゃん',
+  },
   description: 'はらちゃんの自己紹介と、これまでに作ったもの。',
 };
 
 const RootLayout = ({ children }: LayoutProps<'/'>) => {
   return (
-    <html lang="ja" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">{children}</body>
+    <html
+      lang="ja"
+      className={`${zenKakuGothicNew.variable} ${kosugiMaru.variable} h-full bg-background antialiased`}
+    >
+      <body className="flex min-h-full flex-col font-sans text-body tracking-base text-text">
+        <LatteBackground />
+        {children}
+      </body>
     </html>
   );
 };
