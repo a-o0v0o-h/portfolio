@@ -1,6 +1,6 @@
 # portfolio
 
-あすかの自己紹介サイト。Next.js（App Router）+ TypeScript + Tailwind CSS。
+はらちゃんの自己紹介サイト。Next.js（App Router）+ TypeScript + Tailwind CSS。
 
 ## 動かし方
 

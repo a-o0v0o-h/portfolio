@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "あすかのポートフォリオ",
-  description: "あすかの自己紹介と、これまでに作ったもの。",
+  title: "はらちゃんのポートフォリオ",
+  description: "はらちゃんの自己紹介と、これまでに作ったもの。",
 };
 
 const RootLayout = ({ children }: LayoutProps<"/">) => {
