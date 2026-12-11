@@ -1,0 +1,53 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Tokyo
+    open-pull-requests-limit: 5
+    # 版をそろえて上げたいものは、メジャーも含めて 1 つの PR にまとめる
+    groups:
+      next:
+        applies-to: version-updates
+        patterns:
+          - next
+          - eslint-config-next
+      react:
+        applies-to: version-updates
+        patterns:
+          - react
+          - react-dom
+          - '@types/react'
+          - '@types/react-dom'
+      tailwind:
+        applies-to: version-updates
+        patterns:
+          - tailwindcss
+          - '@tailwindcss/*'
+      dev-tools:
+        applies-to: version-updates
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
+    ignore:
+      # ESLint は 9 のまま使う
+      - dependency-name: eslint
+        update-types: [version-update:semver-major]
+      # Node は .nvmrc の版に合わせて上げる
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Tokyo
+    groups:
+      actions:
+        patterns:
+          - '*'
