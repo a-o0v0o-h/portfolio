@@ -10,7 +10,8 @@ Node 26 を使う（`.nvmrc`）。
 npm install
 npm run dev   # http://localhost:3000
 npm run build # 本番用にビルド
-npm run lint
+npm run check  # lint・フォーマット・型チェックをまとめて流す
+npm run format # Prettier で整える
 ```
 
 ## フォルダ
@@ -18,3 +19,4 @@ npm run lint
 - `app/` ページ
 - `data/` プロフィール・スキル・作ったものの定数（TypeScript）
 - `public/` 画像
+- `scripts/` 日本語の全角チェックなど
