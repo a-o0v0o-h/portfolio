@@ -72,3 +72,44 @@ test('プロフィール写真が読み込まれて、名前と重ならず画�
   expect(photoBox.y).toBeGreaterThanOrEqual(0);
   expect(photoBox.x + photoBox.width).toBeLessThanOrEqual(viewport.width);
 });
+
+test('GitHub と X のリンクはロゴが読み込まれ、押しやすい大きさで、写真と重ならず、押すと新しいタブで開く', async ({
+  page,
+  context,
+}) => {
+  // 外のサイトには実際につながず、開いたタブの行き先だけを確かめる
+  await context.route(/^https:\/\/(github\.com|x\.com)\//, (route) =>
+    route.fulfill({ body: 'ok' }),
+  );
+  const section = page.getByRole('region', { name: profile.name });
+  const photoBox = await section.getByRole('img', { name: 'くまのぬいぐるみの写真' }).boundingBox();
+  const viewport = page.viewportSize();
+  expect(photoBox).not.toBeNull();
+  expect(viewport).not.toBeNull();
+  if (!photoBox || !viewport) return;
+
+  const links = [
+    { name: 'GitHub（新しいタブで開く）', href: profile.links.github },
+    { name: 'X（新しいタブで開く）', href: profile.links.x },
+  ];
+  for (const { name, href } of links) {
+    const link = section.getByRole('link', { name, exact: true });
+    await expect(link).toBeVisible();
+    await expect
+      .poll(() => link.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0);
+
+    const box = await link.boundingBox();
+    expect(box).not.toBeNull();
+    if (!box) return;
+    expect(box.width).toBeGreaterThanOrEqual(48);
+    expect(box.height).toBeGreaterThanOrEqual(48);
+    expect(box.x + box.width <= photoBox.x || box.y >= photoBox.y + photoBox.height).toBe(true);
+    expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
+
+    const [popup] = await Promise.all([page.waitForEvent('popup'), link.click()]);
+    await expect(popup).toHaveURL(href);
+    await popup.close();
+    await expect(page).toHaveURL('/');
+  }
+});
