@@ -1,0 +1,37 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+
+import { ProfileSection } from '@/components/profileSection';
+import { profile } from '@/data/profile';
+
+const html = renderToStaticMarkup(<ProfileSection />);
+
+describe('ProfileSection', () => {
+  it('名前を見出しにして、セクションの名前にもする', () => {
+    expect(html).toContain('<section aria-labelledby="profile-name">');
+    expect(html).toMatch(new RegExp(`<h1 id="profile-name"[^>]*>${profile.name}</h1>`));
+  });
+
+  it('肩書きを出す', () => {
+    expect(html).toMatch(new RegExp(`<p [^>]*>${profile.title}</p>`));
+  });
+
+  it('データにある項目を、すべてラベルと中身の組で表に出す', () => {
+    for (const { label, value } of profile.facts) {
+      expect(html).toMatch(new RegExp(`<dt [^>]*>${label}</dt><dd>${value}</dd>`));
+    }
+  });
+
+  it('好きなものは表の最後の行に、すべてバッジのリストで出す', () => {
+    expect(html).toMatch(
+      /<dt [^>]*>好きなもの<\/dt><dd><ul [^>]*>(<li>.*?<\/li>)+<\/ul><\/dd><\/div><\/dl>/,
+    );
+    for (const like of profile.likes) {
+      expect(html).toMatch(new RegExp(`<li><span [^>]*>${like}</span></li>`));
+    }
+  });
+
+  it('表の行は、項目の数と好きなものの 1 行を足した数だけ出す', () => {
+    expect(html.match(/<dt /g)).toHaveLength(profile.facts.length + 1);
+  });
+});
