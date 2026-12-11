@@ -1,3 +1,5 @@
+import { cn } from '@/lib/cn';
+
 const blobs = [
   'h-64 w-80 sm:h-110 sm:w-130 -left-15 top-1/16 bg-foam animate-drift-1',
   'h-72 w-60 sm:h-115 sm:w-95 -right-30 top-1/4 bg-coffee animate-drift-2',
@@ -12,7 +14,10 @@ export const LatteBackground = () => {
       {blobs.map((blob) => (
         <div
           key={blob}
-          className={`absolute rounded-blob blur-blob will-change-transform motion-reduce:animate-none ${blob}`}
+          className={cn(
+            'absolute rounded-blob blur-blob will-change-transform motion-reduce:animate-none',
+            blob,
+          )}
         />
       ))}
     </div>
