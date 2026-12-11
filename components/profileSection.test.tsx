@@ -17,6 +17,22 @@ describe('ProfileSection', () => {
     expect(html).toMatch(/<img [^>]*src="[^"]*profile\.jpg[^"]*"/);
   });
 
+  it('GitHub と X へのリンクを、新しいタブで開くことがわかる名前で出す', () => {
+    const links = [
+      { name: 'GitHub', href: profile.links.github },
+      { name: 'X', href: profile.links.x },
+    ];
+    for (const { name, href } of links) {
+      const link = html.match(new RegExp(`<a [^>]*href="${href}"[^>]*>(.*?)</a>`));
+      expect(link).not.toBeNull();
+      if (!link) return;
+      expect(link[0]).toContain('target="_blank"');
+      expect(link[0]).toContain('rel="noopener noreferrer"');
+      expect(link[0]).toContain(`aria-label="${name}（新しいタブで開く）"`);
+      expect(link[1]).toMatch(/^<svg [^>]*aria-hidden="true"/);
+    }
+  });
+
   it('肩書きを出す', () => {
     expect(html).toMatch(new RegExp(`<p [^>]*>${profile.title}</p>`));
   });

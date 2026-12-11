@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
 import { Badge } from '@/components/badge';
+import { GitHubIcon, XIcon } from '@/components/brandIcons';
 import { GlassCard } from '@/components/glassCard';
 import { profile } from '@/data/profile';
 
@@ -8,16 +9,40 @@ const rowClassName =
   'grid grid-cols-label items-baseline gap-3 border-t border-dashed border-divider py-3 first:border-t-0 first:pt-0 last:pb-0';
 const labelClassName = 'text-small tracking-label text-text-sub';
 
+// ロゴは形が違うので、見た目の大きさがそろうように GitHub を少し大きくする
+const socialLinks = [
+  { label: 'GitHub', href: profile.links.github, Icon: GitHubIcon, iconClassName: 'size-5.5' },
+  { label: 'X', href: profile.links.x, Icon: XIcon, iconClassName: 'size-5' },
+];
+
 export const ProfileSection = () => {
   return (
     <section aria-labelledby="profile-name" className="mt-5 lg:mt-14">
       <GlassCard className="relative flex flex-col gap-4 p-6 sm:gap-6 sm:p-8">
-        {/* 写真はカードの右上からはみ出させるので、名前は写真の幅と高さのぶん避ける */}
-        <div className="flex min-h-17 flex-col gap-1 pr-21 lg:min-h-22 lg:pr-28">
-          <h1 id="profile-name" className="text-heading">
+        {/* 写真はカードの右上からはみ出させるので、名前は写真の幅と高さのぶん避ける。
+            リンクはスマホだと名前の横に入りきらないので肩書きの横に、PC では名前の横に置く。
+            PC では押せる広さは 48 のまま、名前の行が高くならないように上下を重ねる */}
+        <div className="flex min-h-17 flex-wrap items-center gap-x-2 gap-y-1 pr-21 lg:min-h-22 lg:gap-x-4 lg:pr-28">
+          <h1 id="profile-name" className="basis-full text-heading lg:basis-auto">
             {profile.name}
           </h1>
-          <p className={labelClassName}>{profile.title}</p>
+          <p className={`${labelClassName} lg:order-last lg:basis-full`}>{profile.title}</p>
+          <ul className="flex lg:-my-1.5">
+            {socialLinks.map(({ label, href, Icon, iconClassName }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${label}（新しいタブで開く）`}
+                  title={label}
+                  className="flex size-12 items-center justify-center rounded-full text-brand-mark hover:bg-frame"
+                >
+                  <Icon className={iconClassName} />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         {/* 大きく外へ出すと狭い画面で横にはみ出すので、PC の大きさにするのは lg から。
             白い地は写真の後ろにひとまわり大きく置き、写真を切らずに形をずらして変える */}
