@@ -18,4 +18,3 @@ npm run lint
 - `app/` ページ
 - `data/` プロフィール・スキル・作ったものの定数（TypeScript）
 - `public/` 画像
-- `docs/` 引き継ぎメモなど
