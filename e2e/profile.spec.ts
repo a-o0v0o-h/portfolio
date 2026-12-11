@@ -73,7 +73,7 @@ test('プロフィール写真が読み込まれて、名前と重ならず画�
   expect(photoBox.x + photoBox.width).toBeLessThanOrEqual(viewport.width);
 });
 
-test('GitHub と X のリンクは押しやすい大きさで、写真と重ならず、押すと新しいタブで開く', async ({
+test('GitHub と X のリンクはロゴが読み込まれ、押しやすい大きさで、写真と重ならず、押すと新しいタブで開く', async ({
   page,
   context,
 }) => {
@@ -95,6 +95,9 @@ test('GitHub と X のリンクは押しやすい大きさで、写真と重な�
   for (const { name, href } of links) {
     const link = section.getByRole('link', { name, exact: true });
     await expect(link).toBeVisible();
+    await expect
+      .poll(() => link.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0);
 
     const box = await link.boundingBox();
     expect(box).not.toBeNull();

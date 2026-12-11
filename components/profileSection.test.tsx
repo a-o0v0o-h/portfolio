@@ -29,7 +29,7 @@ describe('ProfileSection', () => {
       expect(link[0]).toContain('target="_blank"');
       expect(link[0]).toContain('rel="noopener noreferrer"');
       expect(link[0]).toContain(`aria-label="${name}（新しいタブで開く）"`);
-      expect(link[1]).toMatch(/^<svg [^>]*aria-hidden="true"/);
+      expect(link[1]).toMatch(/^<img [^>]*alt=""/);
     }
   });
 

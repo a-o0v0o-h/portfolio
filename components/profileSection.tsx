@@ -1,7 +1,6 @@
 import Image from 'next/image';
 
 import { Badge } from '@/components/badge';
-import { GitHubIcon, XIcon } from '@/components/brandIcons';
 import { GlassCard } from '@/components/glassCard';
 import { profile } from '@/data/profile';
 
@@ -9,10 +8,11 @@ const rowClassName =
   'grid grid-cols-label items-baseline gap-3 border-t border-dashed border-divider py-3 first:border-t-0 first:pt-0 last:pb-0';
 const labelClassName = 'text-small tracking-label text-text-sub';
 
-// ロゴは形が違うので、見た目の大きさがそろうように GitHub を少し大きくする
+// ロゴは各社の決まりで形と色を変えられないので、公式の SVG をそのまま置いている（X だけ配布の白を黒にした）。
+// 形が違うので、見た目の大きさがそろうように GitHub を少し大きくする
 const socialLinks = [
-  { label: 'GitHub', href: profile.links.github, Icon: GitHubIcon, iconClassName: 'size-5.5' },
-  { label: 'X', href: profile.links.x, Icon: XIcon, iconClassName: 'size-5' },
+  { label: 'GitHub', href: profile.links.github, icon: '/icons/github.svg', size: 22 },
+  { label: 'X', href: profile.links.x, icon: '/icons/x.svg', size: 20 },
 ];
 
 export const ProfileSection = () => {
@@ -28,7 +28,7 @@ export const ProfileSection = () => {
           </h1>
           <p className={`${labelClassName} lg:order-last lg:basis-full`}>{profile.title}</p>
           <ul className="flex lg:-my-1.5">
-            {socialLinks.map(({ label, href, Icon, iconClassName }) => (
+            {socialLinks.map(({ label, href, icon, size }) => (
               <li key={label}>
                 <a
                   href={href}
@@ -36,9 +36,9 @@ export const ProfileSection = () => {
                   rel="noopener noreferrer"
                   aria-label={`${label}（新しいタブで開く）`}
                   title={label}
-                  className="flex size-12 items-center justify-center rounded-full text-brand-mark hover:bg-frame"
+                  className="flex size-12 items-center justify-center rounded-full hover:bg-frame"
                 >
-                  <Icon className={iconClassName} />
+                  <Image src={icon} alt="" width={size} height={size} />
                 </a>
               </li>
             ))}
