@@ -51,3 +51,24 @@ test('好きなものがすべてバッジで出て、カードからはみ出�
     expect(box.x + box.width).toBeLessThanOrEqual(sectionBox.x + sectionBox.width);
   }
 });
+
+test('プロフィール写真が読み込まれて、名前と重ならず画面の中に収まる', async ({ page }) => {
+  const section = page.getByRole('region', { name: profile.name });
+  const photo = section.getByRole('img', { name: 'くまのぬいぐるみの写真' });
+
+  await expect(photo).toBeVisible();
+  await expect
+    .poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .toBeGreaterThan(0);
+
+  const photoBox = await photo.boundingBox();
+  const headingBox = await section.getByRole('heading', { level: 1 }).boundingBox();
+  const viewport = page.viewportSize();
+  expect(photoBox).not.toBeNull();
+  expect(headingBox).not.toBeNull();
+  expect(viewport).not.toBeNull();
+  if (!photoBox || !headingBox || !viewport) return;
+  expect(headingBox.x + headingBox.width).toBeLessThanOrEqual(photoBox.x);
+  expect(photoBox.y).toBeGreaterThanOrEqual(0);
+  expect(photoBox.x + photoBox.width).toBeLessThanOrEqual(viewport.width);
+});
