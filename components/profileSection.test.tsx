@@ -8,8 +8,13 @@ const html = renderToStaticMarkup(<ProfileSection />);
 
 describe('ProfileSection', () => {
   it('名前を見出しにして、セクションの名前にもする', () => {
-    expect(html).toContain('<section aria-labelledby="profile-name">');
+    expect(html).toMatch(/<section aria-labelledby="profile-name"[ >]/);
     expect(html).toMatch(new RegExp(`<h1 id="profile-name"[^>]*>${profile.name}</h1>`));
+  });
+
+  it('プロフィール写真を、何の写真かわかる代わりの文と一緒に出す', () => {
+    expect(html).toMatch(/<img [^>]*alt="くまのぬいぐるみの写真"[^>]*>/);
+    expect(html).toMatch(/<img [^>]*src="[^"]*profile\.jpg[^"]*"/);
   });
 
   it('肩書きを出す', () => {

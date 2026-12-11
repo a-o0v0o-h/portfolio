@@ -14,6 +14,7 @@
 
   --color-glass: rgb(255 253 250 / 0.62);
   --color-glass-line: rgb(255 255 255 / 0.85);
+  --color-frame: rgb(255 255 255 / 0.55);
 
   --color-latte-center: #e9d6be;
   --color-latte-rim: #c9a47e;
@@ -50,6 +51,8 @@
 
   --radius-blob: 62% 38% 46% 54% / 56% 44% 56% 44%;
 
+  --animate-morph: morph 17s ease-in-out infinite;
+  --animate-morph-alt: morph 23s ease-in-out infinite reverse;
   --animate-drift-1: drift-1 26s ease-in-out infinite alternate, morph 17s ease-in-out infinite;
   --animate-drift-2:
     drift-2 30s ease-in-out infinite alternate, morph 23s ease-in-out infinite reverse;
