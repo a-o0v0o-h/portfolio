@@ -7,17 +7,22 @@
   --color-text: #33291f;
   --color-text-sub: #65584b;
   --color-border: #ece3d6;
-  --color-background: #faf6f0;
+  --color-background: #dcc2a2;
   --color-card: #fffdfa;
   --color-accent: #ecdcc8;
 
-  --color-glass: rgb(255 253 250 / 0.55);
+  --color-glass: rgb(255 253 250 / 0.62);
   --color-glass-line: rgb(255 255 255 / 0.85);
 
-  --color-blob-1: rgb(196 160 124 / 0.55);
-  --color-blob-2: rgb(236 220 200);
-  --color-blob-3: rgb(222 198 168 / 0.75);
-  --color-blob-4: rgb(176 136 104 / 0.4);
+  --color-latte-center: #e9d6be;
+  --color-latte-rim: #c9a47e;
+  --color-latte-edge: #b48a63;
+
+  --color-foam: rgb(255 250 242 / 0.95);
+  --color-foam-soft: rgb(255 248 238 / 0.85);
+  --color-coffee: rgb(122 82 54 / 0.55);
+  --color-coffee-soft: rgb(150 104 70 / 0.5);
+  --color-espresso: rgb(110 72 46 / 0.45);
 
   --text-heading: 30px;
   --text-heading--line-height: 1.3;
@@ -49,6 +54,8 @@
   --animate-drift-3: drift-3 22s ease-in-out infinite alternate, morph 19s ease-in-out infinite;
   --animate-drift-4:
     drift-4 28s ease-in-out infinite alternate, morph 21s ease-in-out infinite reverse;
+  --animate-drift-5:
+    drift-1 32s ease-in-out infinite alternate-reverse, morph 25s ease-in-out infinite;
 
   @keyframes drift-1 {
     to {
@@ -89,6 +96,16 @@
 
 @theme inline {
   --font-sans: var(--font-zen-kaku-gothic-new), var(--font-kosugi-maru), sans-serif;
+}
+
+@utility bg-latte {
+  background-image: radial-gradient(
+    ellipse 90% 70% at 50% 40%,
+    var(--color-latte-center) 0%,
+    var(--color-background) 55%,
+    var(--color-latte-rim) 85%,
+    var(--color-latte-edge) 100%
+  );
 }
 
 @layer base {
