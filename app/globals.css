@@ -86,6 +86,81 @@
   --animate-drift-5:
     drift-1 32s ease-in-out infinite alternate-reverse, morph 25s ease-in-out infinite;
 
+  /* 好きなもののバッジを押したときの動き */
+  --animate-like-dance: like-dance 700ms ease-in-out;
+  --animate-like-hop: like-hop 650ms ease-out;
+  --animate-like-squish: like-squish 650ms ease-in-out;
+  --animate-like-puff: like-puff 1000ms ease-in-out;
+  --animate-latte-heart: latte-heart 1200ms ease-out both;
+
+  @keyframes like-dance {
+    20% {
+      transform: rotate(-12deg) translateY(-3px);
+    }
+    45% {
+      transform: rotate(10deg) translateY(-5px);
+    }
+    70% {
+      transform: rotate(-6deg) translateY(-2px);
+    }
+  }
+  @keyframes like-hop {
+    15% {
+      transform: scale(1.08, 0.9);
+    }
+    40% {
+      transform: translateY(-12px) scale(0.95, 1.06);
+    }
+    65% {
+      transform: translateY(0) scale(1.06, 0.94);
+    }
+    82% {
+      transform: translateY(-4px);
+    }
+  }
+  @keyframes like-squish {
+    25% {
+      transform: scale(1.16, 0.84);
+    }
+    55% {
+      transform: scale(0.94, 1.08);
+    }
+    78% {
+      transform: scale(1.03, 0.97);
+    }
+  }
+  @keyframes like-puff {
+    45% {
+      transform: scale(1.14, 1.2) translateY(-2px);
+    }
+    65% {
+      transform: scale(1.12, 1.17) translateY(-2px);
+    }
+    85% {
+      transform: scale(0.98, 0.97);
+    }
+  }
+  @keyframes latte-heart {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.3);
+    }
+    25% {
+      opacity: 1;
+      transform: translateY(-2px) scale(1.15);
+    }
+    40% {
+      transform: translateY(-2px) scale(1);
+    }
+    75% {
+      opacity: 1;
+      transform: translateY(-4px) scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.9);
+    }
+  }
   @keyframes drift-1 {
     to {
       transform: translate(62%, 43%) scale(1.15) rotate(40deg);
