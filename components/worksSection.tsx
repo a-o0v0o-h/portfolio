@@ -11,7 +11,7 @@ export const WorksSection = () => {
           className="absolute -top-2.5 left-1/2 h-5 w-16 -translate-x-1/2 rotate-4 border border-glass-line bg-accent/85"
         />
         <h2 id="works-heading" className="text-heading">
-          作ったもの
+          個人開発
         </h2>
         <p lang="en" className="text-small font-bold tracking-label text-primary-text">
           HOMEMADE

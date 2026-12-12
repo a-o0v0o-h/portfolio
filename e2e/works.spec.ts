@@ -9,8 +9,8 @@ test.beforeEach(async ({ page }) => {
 const cardName = (name: string) => `${name}をくわしく見る`;
 
 test('作ったもののセクションに、カードがデータの順で並び、写真が読み込まれる', async ({ page }) => {
-  const section = page.getByRole('region', { name: '作ったもの' });
-  await expect(section.getByRole('heading', { level: 2, name: '作ったもの' })).toBeVisible();
+  const section = page.getByRole('region', { name: '個人開発' });
+  await expect(section.getByRole('heading', { level: 2, name: '個人開発' })).toBeVisible();
   await expect(section.getByText('HOMEMADE', { exact: true })).toBeVisible();
 
   const cards = section.getByRole('button', { name: /をくわしく見る$/ });
@@ -27,7 +27,7 @@ test('作ったもののセクションに、カードがデータの順で並�
 
 test('PC では 3 枚が横 1 列に並ぶ', async ({ page, isMobile }) => {
   test.skip(isMobile, 'PC だけ');
-  const section = page.getByRole('region', { name: '作ったもの' });
+  const section = page.getByRole('region', { name: '個人開発' });
   const boxes = [];
   for (const work of works) {
     const box = await section.getByRole('button', { name: cardName(work.name) }).boundingBox();
@@ -43,7 +43,7 @@ test('PC では 3 枚が横 1 列に並ぶ', async ({ page, isMobile }) => {
 
 test('スマホでは縦に 1 枚ずつ並び、画面の横にはみ出さない', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'スマホだけ');
-  const section = page.getByRole('region', { name: '作ったもの' });
+  const section = page.getByRole('region', { name: '個人開発' });
   const viewport = page.viewportSize();
   expect(viewport).not.toBeNull();
   if (!viewport) return;
