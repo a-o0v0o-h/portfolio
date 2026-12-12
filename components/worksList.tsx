@@ -8,9 +8,9 @@ import { works } from '@/data/works';
 
 // 壁に貼った写真のように、1 枚ずつ傾きと高さを変える
 const placements = [
-  { tilt: '-rotate-3', offset: '' },
-  { tilt: 'rotate-2', offset: 'md:mt-10' },
-  { tilt: '-rotate-[1.5deg]', offset: 'md:mt-3' },
+  { tilt: '-rotate-4', offset: 'md:mt-2' },
+  { tilt: 'rotate-3', offset: 'md:mt-14' },
+  { tilt: '-rotate-2', offset: 'md:-mt-1 md:ml-3' },
 ];
 
 export const WorksList = () => {
@@ -38,7 +38,7 @@ export const WorksList = () => {
           const progress = list.scrollLeft / (list.scrollWidth - list.clientWidth);
           setCurrent(Math.round(progress * (works.length - 1)));
         }}
-        className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-5 overflow-x-auto px-6 py-4 sm:-mx-10 sm:scroll-px-10 sm:px-10 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:items-start md:gap-6 md:overflow-visible md:p-0"
+        className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-5 overflow-x-auto px-6 py-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:items-start md:gap-6 md:overflow-visible md:p-0"
       >
         {works.map((work, index) => {
           const { tilt, offset } = placements[index % placements.length];
@@ -58,7 +58,7 @@ export const WorksList = () => {
         {works.map((work, index) => (
           <span
             key={work.id}
-            className={`h-1.5 rounded-full transition-[width] motion-reduce:transition-none ${index === current ? 'w-4.5 bg-primary' : 'w-1.5 bg-primary/30'}`}
+            className={`h-1.5 rounded-full transition-[width] motion-reduce:transition-none ${index === current ? 'w-4.5 bg-on-espresso' : 'w-1.5 bg-on-espresso/35'}`}
           />
         ))}
       </div>

@@ -1,7 +1,9 @@
 import { cacheLife } from 'next/cache';
 
 import { CareerSection } from '@/components/careerSection';
+import { LatteLayer } from '@/components/latteLayer';
 import { ProfileSection } from '@/components/profileSection';
+import { SiteHeader } from '@/components/siteHeader';
 import { SkillsSection } from '@/components/skillsSection';
 import { WorksSection } from '@/components/worksSection';
 
@@ -23,12 +25,23 @@ const DailyCareerSection = async () => {
 
 const Home = () => {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center gap-8 px-6 py-24">
-      <ProfileSection />
-      <WorksSection />
-      <DailySkillsSection />
-      <DailyCareerSection />
-    </main>
+    <>
+      <SiteHeader />
+      <main className="flex flex-1 flex-col">
+        <LatteLayer id="profile" layer="foam">
+          <ProfileSection />
+        </LatteLayer>
+        <LatteLayer id="works" layer="espresso">
+          <WorksSection />
+        </LatteLayer>
+        <LatteLayer id="skills" layer="milk">
+          <DailySkillsSection />
+        </LatteLayer>
+        <LatteLayer id="career" layer="milkDeep">
+          <DailyCareerSection />
+        </LatteLayer>
+      </main>
+    </>
   );
 };
 

@@ -31,7 +31,7 @@ const RootLayout = ({ children }: LayoutProps<'/'>) => {
   return (
     <html
       lang="ja"
-      className={`${zenKakuGothicNew.variable} ${kosugiMaru.variable} h-full bg-background antialiased`}
+      className={`${zenKakuGothicNew.variable} ${kosugiMaru.variable} h-full snap-y snap-proximity scroll-smooth bg-background antialiased motion-reduce:scroll-auto`}
     >
       <body className="flex min-h-full flex-col font-sans text-body tracking-base text-text">
         <LatteBackground />

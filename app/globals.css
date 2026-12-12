@@ -13,6 +13,7 @@
   --color-accent: #ecdcc8;
 
   --color-glass: rgb(255 253 250 / 0.62);
+  --color-glass-strong: rgb(255 253 250 / 0.85);
   --color-glass-line: rgb(255 255 255 / 0.85);
   --color-frame: rgb(255 255 255 / 0.55);
 
@@ -25,6 +26,12 @@
   --color-coffee: rgb(122 82 54 / 0.55);
   --color-coffee-soft: rgb(150 104 70 / 0.5);
   --color-espresso: rgb(110 72 46 / 0.45);
+
+  --color-layer-foam: rgb(255 250 242 / 0.55);
+  --color-layer-espresso: rgb(86 56 36 / 0.82);
+  --color-layer-milk: rgb(240 225 205 / 0.5);
+  --color-layer-milk-deep: rgb(201 164 126 / 0.65);
+  --color-on-espresso: #fbf3e8;
 
   --text-heading: 30px;
   --text-heading--line-height: 1.3;
@@ -116,6 +123,52 @@
     var(--color-latte-rim) 85%,
     var(--color-latte-edge) 100%
   );
+}
+
+/* セクションの背景をカフェラテの層にする。どれも少し透かして、後ろでゆれる泡が見えるようにする */
+@utility bg-layer-foam {
+  background-color: var(--color-layer-foam);
+}
+
+@utility bg-layer-espresso {
+  background-color: var(--color-layer-espresso);
+}
+
+@utility bg-layer-milk {
+  background-color: var(--color-layer-milk);
+}
+
+@utility bg-layer-milk-deep {
+  background-image: linear-gradient(var(--color-layer-milk), var(--color-layer-milk-deep));
+}
+
+/* 層の上のふちを、ラテを注いだときのようなゆるい波にしてぼかす。
+   波の形は latte-edge-1〜3 で層ごとに変える */
+@utility mask-latte-edge {
+  mask-image: var(--latte-edge), linear-gradient(transparent 159px, #000 159px);
+  mask-size:
+    100% 160px,
+    100% 100%;
+  mask-repeat: no-repeat;
+}
+
+@utility latte-edge-1 {
+  --latte-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M-60 92C240 62 520 62 760 84S1100 102 1260 76V240H-60Z'/%3E%3C/svg%3E");
+}
+
+@utility latte-edge-2 {
+  --latte-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M-60 74C200 98 480 100 700 82S1060 60 1260 86V240H-60Z'/%3E%3C/svg%3E");
+}
+
+@utility latte-edge-3 {
+  --latte-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M-60 86C300 102 560 64 820 72S1120 98 1260 82V240H-60Z'/%3E%3C/svg%3E");
+}
+
+/* 波の上にのぞく、上の層の色。波の形を逆さに使って、波より上だけに敷く。
+   帯ぜんぶに敷くと、波の下で 2 色が重なって濃い線が出る */
+@utility mask-latte-edge-above {
+  mask-image: var(--latte-edge), linear-gradient(#000 0 0);
+  mask-composite: exclude;
 }
 
 /* レシートの上下のふちをギザギザに切る。影は切れてしまうので、外側に drop-shadow-receipt をつける */
