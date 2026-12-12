@@ -34,6 +34,8 @@
   --text-body--line-height: 1.7;
   --text-small: 13px;
   --text-small--line-height: 1.6;
+  --text-xs: 11px;
+  --text-xs--line-height: 1.4;
 
   --tracking-base: 0.02em;
   --tracking-label: 0.08em;
