@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import { WorkDialog } from '@/components/workDialog';
-import { works } from '@/data/works';
+import { isInProgress, works } from '@/data/works';
 
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -33,6 +33,15 @@ describe('WorkDialog', () => {
       expect(html).toContain(`<p class="text-text-sub">${work.description}</p>`);
       expect(html).toMatch(new RegExp(`<img [^>]*alt="${escape(work.image.alt)}"`));
       expect(html).toMatch(/<button [^>]*aria-label="閉じる"/);
+    });
+  });
+
+  it('作っている途中の作品だけ、開発期間の横に「開発中」と出す', () => {
+    works.forEach((work, index) => {
+      const html = render(index);
+      const label = new RegExp(`${escape(work.period)}</p><span [^>]*>開発中</span>`);
+      if (isInProgress(work)) expect(html).toMatch(label);
+      else expect(html).not.toContain('開発中');
     });
   });
 

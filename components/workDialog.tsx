@@ -4,7 +4,8 @@ import Image from 'next/image';
 import { type RefObject, useRef } from 'react';
 
 import { Badge } from '@/components/badge';
-import { type Work } from '@/data/works';
+import { InProgressLabel } from '@/components/inProgressLabel';
+import { isInProgress, type Work } from '@/data/works';
 
 type Props = {
   dialogRef: RefObject<HTMLDialogElement | null>;
@@ -121,6 +122,7 @@ export const WorkDialog = ({
               <span className="sr-only">開発期間 </span>
               {work.period}
             </p>
+            {isInProgress(work) && <InProgressLabel />}
           </div>
           {/* 見た目は文字のリンクにして、押せる高さ 48 は上下の余白でとる */}
           {work.url && (
