@@ -35,6 +35,15 @@ describe('WorksSection', () => {
     }
   });
 
+  it('作ったもののあとに、押せない「COMING SOON」のカードを置く', () => {
+    expect(html).toMatch(
+      /<\/li><li [^>]*><div [^>]*><span aria-hidden="true"[^>]*><\/span><p lang="en"[^>]*>COMING SOON<\/p>/,
+    );
+    expect(html).toContain('>次の個人開発</span>');
+    expect(html).toContain('>ただいま仕込み中…</span>');
+    expect([...html.matchAll(/<li /g)]).toHaveLength(works.length + 1);
+  });
+
   it('詳細は 1 つだけ用意して、開いたカードの作品を出す', () => {
     expect([...html.matchAll(/<dialog /g)]).toHaveLength(1);
   });
