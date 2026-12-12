@@ -31,7 +31,12 @@
   --color-layer-espresso: rgb(86 56 36 / 0.82);
   --color-layer-swirl: rgb(156 112 78 / 0.62);
   --color-layer-milk: rgb(240 225 205 / 0.5);
-  --color-on-espresso: #fbf3e8;
+
+  --color-tape-milk: #f3e6d3;
+  --color-tape-milk-line: #dcc3a3;
+  --color-tape-caramel: #c99a6b;
+  --color-tape-caramel-dot: #f6e7d2;
+  --color-tape-cocoa: #8a5f42;
 
   --text-heading: 30px;
   --text-heading--line-height: 1.3;
@@ -55,6 +60,7 @@
     0 10px 30px rgb(80 56 38 / 0.12);
   --shadow-button: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 6px 16px rgb(80 56 38 / 0.2);
   --shadow-print: inset 0 2px 0 rgb(255 255 255 / 0.9), 0 12px 28px rgb(80 56 38 / 0.18);
+  --shadow-memo: 0 8px 20px rgb(30 18 10 / 0.28);
 
   --drop-shadow-receipt: 0 12px 28px rgb(80 56 38 / 0.18);
 
@@ -163,6 +169,21 @@
     conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 14px 51% repeat-x,
     conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 51%
       repeat-x;
+}
+
+/* 写真を貼るマステの柄。色は @theme の tape-* */
+@utility tape-stripe {
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--color-tape-milk) 0 6px,
+    var(--color-tape-milk-line) 6px 12px
+  );
+}
+
+@utility tape-dot {
+  background-color: var(--color-tape-caramel);
+  background-image: radial-gradient(var(--color-tape-caramel-dot) 1.6px, transparent 2px);
+  background-size: 9px 9px;
 }
 
 @utility grid-cols-label {

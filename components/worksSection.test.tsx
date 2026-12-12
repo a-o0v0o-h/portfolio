@@ -12,6 +12,10 @@ describe('WorksSection', () => {
     expect(html).toMatch(/<h2 id="works-heading"[^>]*>作ったもの<\/h2>/);
   });
 
+  it('見出しの下に、英語で「HOMEMADE」と添える', () => {
+    expect(html).toMatch(/<\/h2><p lang="en"[^>]*>HOMEMADE<\/p>/);
+  });
+
   it('作ったものを、データの順に番号・種類・名前・ひとことつきのカードで出す', () => {
     const cards = [...html.matchAll(/<button [^>]*aria-haspopup="dialog"[^>]*>(.*?)<\/button>/g)];
     expect(cards).toHaveLength(works.length);
