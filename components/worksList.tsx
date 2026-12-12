@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { WorkCard } from '@/components/workCard';
+import { WorkDialog } from '@/components/workDialog';
 import { works } from '@/data/works';
 
 // 壁に貼った写真のように、1 枚ずつ傾きと高さを変える
@@ -14,6 +15,19 @@ const placements = [
 
 export const WorksList = () => {
   const [current, setCurrent] = useState(0);
+  const [selected, setSelected] = useState(0);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const at = (index: number) => (index + works.length) % works.length;
+
+  const open = (index: number) => {
+    setSelected(index);
+    dialogRef.current?.showModal();
+  };
+  // 最後の次は最初に戻る。行き止まりでボタンが押せなくなると、そこにあったフォーカスが迷子になる
+  const move = (step: number) => {
+    setSelected(at(selected + step));
+    dialogRef.current?.scrollTo({ top: 0 });
+  };
 
   return (
     <div className="flex flex-col gap-2">
@@ -30,7 +44,12 @@ export const WorksList = () => {
           const { tilt, offset } = placements[index % placements.length];
           return (
             <li key={work.id} className={`w-60 flex-none snap-center md:w-auto ${offset}`}>
-              <WorkCard work={work} number={index + 1} className={tilt} />
+              <WorkCard
+                work={work}
+                number={index + 1}
+                onOpen={() => open(index)}
+                className={tilt}
+              />
             </li>
           );
         })}
@@ -43,6 +62,16 @@ export const WorksList = () => {
           />
         ))}
       </div>
+      <WorkDialog
+        dialogRef={dialogRef}
+        work={works[selected]}
+        number={selected + 1}
+        total={works.length}
+        prevName={works[at(selected - 1)].name}
+        nextName={works[at(selected + 1)].name}
+        onPrev={() => move(-1)}
+        onNext={() => move(1)}
+      />
     </div>
   );
 };

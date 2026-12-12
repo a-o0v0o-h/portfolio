@@ -118,3 +118,26 @@ test('公開している作品は、詳細のリンクから新しいタブで�
     await expect(dialog).toBeHidden();
   }
 });
+
+test('詳細の中で、ボタンと ← → キーで前後の作品に移れ、最後の次は最初に戻る', async ({ page }) => {
+  const last = works.length - 1;
+  await page.getByRole('button', { name: cardName(works[0].name) }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toHaveAccessibleName(works[0].name);
+
+  for (const [index, work] of works.entries()) {
+    await expect(dialog).toHaveAccessibleName(work.name);
+    await expect(dialog.getByRole('img', { name: work.image.alt })).toBeVisible();
+    const next = works[index === last ? 0 : index + 1];
+    await dialog.getByRole('button', { name: `次の作品（${next.name}）` }).click();
+  }
+  await expect(dialog).toHaveAccessibleName(works[0].name);
+
+  await dialog.getByRole('button', { name: `前の作品（${works[last].name}）` }).click();
+  await expect(dialog).toHaveAccessibleName(works[last].name);
+
+  await page.keyboard.press('ArrowRight');
+  await expect(dialog).toHaveAccessibleName(works[0].name);
+  await page.keyboard.press('ArrowLeft');
+  await expect(dialog).toHaveAccessibleName(works[last].name);
+});
