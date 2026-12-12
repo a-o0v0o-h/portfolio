@@ -29,16 +29,16 @@ describe('CareerSection', () => {
     expect(html).toMatch(/>2026\.06 –<span [^>]*>NOW<\/span><\/span>/);
   });
 
-  it('学校を研究、本業をエンジニアとして小計を出し、足して合計にする。読み上げでは日本語で読む', () => {
+  it('学校を研究者、本業と副業をエンジニアとして小計を出し、足して合計にする。読み上げでは日本語で読む', () => {
     const sums = [
       ...html.matchAll(/<p [^>]*><span [^>]*>([A-Z]+)<\/span>.*?>(\d+\.\d{2})<\/span>/g),
     ].map((match) => [match[1], match[2]]);
     expect(sums).toEqual([
-      ['RESEARCH', '2.00'],
+      ['RESEARCHER', '2.00'],
       ['ENGINEER', '6.75'],
       ['TOTAL', '8.75'],
     ]);
-    expect(html).toContain('<span class="sr-only">研究でのプログラミング 2年</span>');
+    expect(html).toContain('<span class="sr-only">研究者として 2年</span>');
     expect(html).toContain('<span class="sr-only">エンジニア歴 6年9か月</span>');
     expect(html).toContain('<span class="sr-only">プログラミング歴の合計 8年9か月</span>');
   });

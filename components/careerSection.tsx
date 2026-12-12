@@ -94,13 +94,14 @@ type Props = {
 };
 
 export const CareerSection = ({ today }: Props) => {
-  const monthsOf = (kind: Entry['kind']) =>
+  const monthsOf = (targets: Entry['kind'][]) =>
     countMonths(
-      careerEntries.filter((entry) => entry.kind === kind).map((entry) => entry.period),
+      careerEntries.filter((entry) => targets.includes(entry.kind)).map((entry) => entry.period),
       today,
     );
-  const researchMonths = monthsOf('学校');
-  const engineerMonths = monthsOf('本業');
+  const researcherMonths = monthsOf(['学校']);
+  // 講師もエンジニアとして数える。本業とかぶった月は 1 回だけ数える
+  const engineerMonths = monthsOf(['本業', '副業']);
 
   return (
     <section
@@ -125,13 +126,13 @@ export const CareerSection = ({ today }: Props) => {
         ))}
         <Rule />
         <div className="flex flex-col gap-1">
-          <SumRow label="RESEARCH" months={researchMonths} spoken="研究でのプログラミング" />
+          <SumRow label="RESEARCHER" months={researcherMonths} spoken="研究者として" />
           <SumRow label="ENGINEER" months={engineerMonths} spoken="エンジニア歴" />
         </div>
         <Rule />
         <SumRow
           label="TOTAL"
-          months={researchMonths + engineerMonths}
+          months={researcherMonths + engineerMonths}
           spoken="プログラミング歴の合計"
           total
         />
