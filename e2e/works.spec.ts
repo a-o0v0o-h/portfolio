@@ -1,0 +1,120 @@
+import { expect, test } from '@playwright/test';
+
+import { works } from '@/data/works';
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/');
+});
+
+const cardName = (name: string) => `${name}をくわしく見る`;
+
+test('作ったもののセクションに、カードがデータの順で並び、写真が読み込まれる', async ({ page }) => {
+  const section = page.getByRole('region', { name: '作ったもの' });
+  await expect(section.getByRole('heading', { level: 2, name: '作ったもの' })).toBeVisible();
+
+  const cards = section.getByRole('button', { name: /をくわしく見る$/ });
+  await expect(cards).toHaveCount(works.length);
+  for (const [index, work] of works.entries()) {
+    const card = cards.nth(index);
+    await expect(card).toHaveAccessibleName(cardName(work.name));
+    await card.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => card.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0);
+  }
+});
+
+test('PC では 3 枚が横 1 列に並ぶ', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'PC だけ');
+  const section = page.getByRole('region', { name: '作ったもの' });
+  const boxes = [];
+  for (const work of works) {
+    const box = await section.getByRole('button', { name: cardName(work.name) }).boundingBox();
+    expect(box).not.toBeNull();
+    if (!box) return;
+    boxes.push(box);
+  }
+  for (let index = 1; index < boxes.length; index++) {
+    expect(boxes[index].x).toBeGreaterThan(boxes[index - 1].x + boxes[index - 1].width - 20);
+    expect(Math.abs(boxes[index].y - boxes[0].y)).toBeLessThan(boxes[0].height / 2);
+  }
+});
+
+test('スマホでは横にすべらせて、最後のカードまで見られる', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'スマホだけ');
+  const section = page.getByRole('region', { name: '作ったもの' });
+  const list = section.getByRole('list').first();
+  const last = section.getByRole('button', { name: cardName(works[works.length - 1].name) });
+  const viewport = page.viewportSize();
+  expect(viewport).not.toBeNull();
+  if (!viewport) return;
+
+  await list.scrollIntoViewIfNeeded();
+  const before = await last.boundingBox();
+  expect(before).not.toBeNull();
+  if (!before) return;
+  expect(before.x).toBeGreaterThanOrEqual(viewport.width);
+
+  await list.evaluate((element) => element.scrollTo({ left: element.scrollWidth }));
+  await expect
+    .poll(async () => {
+      const box = await last.boundingBox();
+      return box ? box.x + box.width : Infinity;
+    })
+    .toBeLessThanOrEqual(viewport.width);
+
+  // カードの列が横にはみ出しても、ページ全体は横に動かない
+  const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(pageWidth).toBeLessThanOrEqual(viewport.width);
+});
+
+test('カードを押すと詳細が開き、✕・Esc・まわりを押すと閉じる', async ({ page }) => {
+  const work = works[0];
+  const card = page.getByRole('button', { name: cardName(work.name) });
+  const dialog = page.getByRole('dialog', { name: work.name });
+
+  const closers = [
+    () => dialog.getByRole('button', { name: '閉じる' }).click(),
+    () => page.keyboard.press('Escape'),
+    () => page.mouse.click(4, 4),
+  ];
+  for (const close of closers) {
+    await card.click();
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole('heading', { level: 3, name: work.name })).toBeVisible();
+    await expect(dialog.getByText(work.description)).toBeVisible();
+    await expect(dialog.getByText(`開発期間 ${work.period}`)).toBeVisible();
+    await expect(dialog.getByRole('list', { name: '使った技術' }).getByRole('listitem')).toHaveText(
+      work.tech,
+    );
+    await expect(dialog.getByRole('img', { name: work.image.alt })).toBeVisible();
+    await close();
+    await expect(dialog).toBeHidden();
+  }
+});
+
+test('公開している作品は、詳細のリンクから新しいタブで開ける', async ({ page, context }) => {
+  // 外のサイトには実際につながず、開いたタブの行き先だけを確かめる
+  await context.route(/^https:\/\/stellar-diary-neon\.vercel\.app\//, (route) =>
+    route.fulfill({ body: 'ok' }),
+  );
+  for (const work of works) {
+    await page.getByRole('button', { name: cardName(work.name) }).click();
+    const dialog = page.getByRole('dialog', { name: work.name });
+    const link = dialog.getByRole('link', { name: 'アプリを開く（新しいタブで開く）' });
+
+    if (!('url' in work)) {
+      await expect(link).toHaveCount(0);
+    } else {
+      const box = await link.boundingBox();
+      expect(box).not.toBeNull();
+      if (!box) return;
+      expect(box.height).toBeGreaterThanOrEqual(48);
+      const [popup] = await Promise.all([page.waitForEvent('popup'), link.click()]);
+      await expect(popup).toHaveURL(new RegExp(`^${work.url}`));
+      await popup.close();
+    }
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+  }
+});
