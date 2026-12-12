@@ -7,9 +7,13 @@ import { works } from '@/data/works';
 const html = renderToStaticMarkup(<WorksSection />);
 
 describe('WorksSection', () => {
-  it('「作ったもの」を見出しにして、セクションの名前にもする', () => {
+  it('「個人開発」を見出しにして、セクションの名前にもする', () => {
     expect(html).toMatch(/<section aria-labelledby="works-heading"[ >]/);
-    expect(html).toMatch(/<h2 id="works-heading"[^>]*>作ったもの<\/h2>/);
+    expect(html).toMatch(/<h2 id="works-heading"[^>]*>個人開発<\/h2>/);
+  });
+
+  it('見出しの下に、英語で「HOMEMADE」と添える', () => {
+    expect(html).toMatch(/<\/h2><p lang="en"[^>]*>HOMEMADE<\/p>/);
   });
 
   it('作ったものを、データの順に番号・種類・名前・ひとことつきのカードで出す', () => {

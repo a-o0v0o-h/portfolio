@@ -15,7 +15,7 @@ describe('SiteHeader', () => {
     ]);
     expect(links).toEqual([
       ['profile', 'プロフィール'],
-      ['works', '作ったもの'],
+      ['works', '個人開発'],
       ['skills', 'スキル'],
       ['career', '経歴'],
     ]);

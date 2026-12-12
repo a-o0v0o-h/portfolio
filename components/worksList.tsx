@@ -6,15 +6,14 @@ import { WorkCard } from '@/components/workCard';
 import { WorkDialog } from '@/components/workDialog';
 import { works } from '@/data/works';
 
-// 壁に貼った写真のように、1 枚ずつ傾きと高さを変える
+// 壁に貼った写真のように、1 枚ずつ傾き・高さ・マステを変える
 const placements = [
-  { tilt: '-rotate-4', offset: 'md:mt-2' },
-  { tilt: 'rotate-3', offset: 'md:mt-14' },
-  { tilt: '-rotate-2', offset: 'md:-mt-1 md:ml-3' },
+  { tilt: '-rotate-4', offset: 'md:mt-2', tape: 'tape-stripe opacity-92' },
+  { tilt: 'rotate-3', offset: 'md:mt-14', tape: 'tape-dot opacity-92' },
+  { tilt: '-rotate-2', offset: 'md:-mt-1 md:ml-3', tape: 'bg-tape-cocoa opacity-88' },
 ];
 
 export const WorksList = () => {
-  const [current, setCurrent] = useState(0);
   const [selected, setSelected] = useState(0);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const at = (index: number) => (index + works.length) % works.length;
@@ -30,38 +29,24 @@ export const WorksList = () => {
   };
 
   return (
-    <div className="flex flex-col gap-2">
-      {/* スマホは横にすべらせて見る。傾けた写真とテープが切れないように、上下にも余白をとる */}
-      <ul
-        onScroll={(event) => {
-          const list = event.currentTarget;
-          const progress = list.scrollLeft / (list.scrollWidth - list.clientWidth);
-          setCurrent(Math.round(progress * (works.length - 1)));
-        }}
-        className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-5 overflow-x-auto px-6 py-4 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-3 md:items-start md:gap-6 md:overflow-visible md:p-0"
-      >
+    <>
+      {/* スマホは縦に 1 枚ずつ並べる */}
+      <ul className="flex flex-col items-center gap-12 md:grid md:grid-cols-3 md:items-start md:gap-10">
         {works.map((work, index) => {
-          const { tilt, offset } = placements[index % placements.length];
+          const { tilt, offset, tape } = placements[index % placements.length];
           return (
-            <li key={work.id} className={`w-60 flex-none snap-center md:w-auto ${offset}`}>
+            <li key={work.id} className={`w-full max-w-sm md:max-w-none ${offset}`}>
               <WorkCard
                 work={work}
                 number={index + 1}
                 onOpen={() => open(index)}
+                tape={tape}
                 className={tilt}
               />
             </li>
           );
         })}
       </ul>
-      <div aria-hidden="true" className="flex justify-center gap-1.5 md:hidden">
-        {works.map((work, index) => (
-          <span
-            key={work.id}
-            className={`h-1.5 rounded-full transition-[width] motion-reduce:transition-none ${index === current ? 'w-4.5 bg-on-espresso' : 'w-1.5 bg-on-espresso/35'}`}
-          />
-        ))}
-      </div>
       <WorkDialog
         dialogRef={dialogRef}
         work={works[selected]}
@@ -72,6 +57,6 @@ export const WorksList = () => {
         onPrev={() => move(-1)}
         onNext={() => move(1)}
       />
-    </div>
+    </>
   );
 };
