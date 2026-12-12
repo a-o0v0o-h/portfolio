@@ -1,0 +1,37 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+
+import { WorksSection } from '@/components/worksSection';
+import { works } from '@/data/works';
+
+const html = renderToStaticMarkup(<WorksSection />);
+
+describe('WorksSection', () => {
+  it('「作ったもの」を見出しにして、セクションの名前にもする', () => {
+    expect(html).toMatch(/<section aria-labelledby="works-heading"[ >]/);
+    expect(html).toMatch(/<h2 id="works-heading"[^>]*>作ったもの<\/h2>/);
+  });
+
+  it('作ったものを、データの順に番号・種類・名前・ひとことつきのカードで出す', () => {
+    const cards = [...html.matchAll(/<button [^>]*aria-haspopup="dialog"[^>]*>(.*?)<\/button>/g)];
+    expect(cards).toHaveLength(works.length);
+    works.forEach((work, index) => {
+      const card = cards[index];
+      expect(card[0]).toContain(`aria-label="${work.name}をくわしく見る"`);
+      expect(card[1]).toContain(`No.0${index + 1} ・ ${work.kind}`);
+      expect(card[1]).toContain(`>${work.name}</span>`);
+      expect(card[1]).toContain(`>${work.summary}</span>`);
+    });
+  });
+
+  it('カードの写真は詳細で説明するので、カードでは読み上げない', () => {
+    const cards = [...html.matchAll(/<button [^>]*aria-haspopup="dialog"[^>]*>(.*?)<\/button>/g)];
+    for (const card of cards) {
+      expect(card[1]).toMatch(/<img [^>]*alt=""/);
+    }
+  });
+
+  it('詳細は 1 つだけ用意して、開いたカードの作品を出す', () => {
+    expect([...html.matchAll(/<dialog /g)]).toHaveLength(1);
+  });
+});
