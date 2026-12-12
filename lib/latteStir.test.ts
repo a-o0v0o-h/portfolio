@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isResting, pushBlob, restingBlob, settleBlob } from '@/lib/latteStir';
+import { isResting, pushBlob, restingBlob, settleBlob, stepsFor } from '@/lib/latteStir';
 
 const center = { x: 100, y: 100 };
 
@@ -49,5 +49,22 @@ describe('isResting', () => {
     expect(isResting(restingBlob)).toBe(true);
     expect(isResting({ x: 10, y: 0, vx: 0, vy: 0 })).toBe(false);
     expect(isResting({ x: 0, y: 0, vx: 2, vy: 0 })).toBe(false);
+  });
+});
+
+describe('stepsFor', () => {
+  it('経った時間を、60Hz の何コマぶんかに直す', () => {
+    expect(stepsFor(1000 / 60, 0).steps).toBe(1);
+    expect(stepsFor(50, 0).steps).toBe(3);
+  });
+
+  it('120Hz の画面では、2 回に 1 回だけ進める', () => {
+    const first = stepsFor(1000 / 120, 0);
+    const second = stepsFor(1000 / 120, first.carry);
+    expect(first.steps + second.steps).toBe(1);
+  });
+
+  it('長く止まっていても、一気に進めすぎない', () => {
+    expect(stepsFor(5000, 0)).toEqual({ steps: 10, carry: 0 });
   });
 });

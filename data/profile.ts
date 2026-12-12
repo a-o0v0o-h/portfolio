@@ -1,5 +1,5 @@
 // 好きなもののバッジを押したときの動き。それぞれのものに合わせる
-export type LikeMotion = 'dance' | 'hop' | 'squish' | 'steam';
+export type LikeMotion = 'dance' | 'hop' | 'squish' | 'heart' | 'puff';
 
 export const profile = {
   name: 'はらちゃん',
@@ -17,7 +17,7 @@ export const profile = {
     { label: 'ダンス', motion: 'dance' },
     { label: 'ぬいぐるみ', motion: 'hop' },
     { label: 'もちもちふわふわの毛布', motion: 'squish' },
-    { label: 'カフェラテ', motion: 'steam' },
-    { label: '焼きたてのパンの匂い', motion: 'steam' },
+    { label: 'カフェラテ', motion: 'heart' },
+    { label: '焼きたてのパンの匂い', motion: 'puff' },
   ] satisfies { label: string; motion: LikeMotion }[],
 };

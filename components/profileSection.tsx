@@ -68,7 +68,7 @@ export const ProfileSection = () => {
           <div className={rowClassName}>
             <dt className={labelClassName}>好きなもの</dt>
             <dd>
-              <ul className="flex flex-wrap gap-2">
+              <ul className="flex flex-wrap gap-x-2 gap-y-3">
                 {profile.likes.map(({ label, motion }) => (
                   <li key={label}>
                     <LikeBadge label={label} motion={motion} />

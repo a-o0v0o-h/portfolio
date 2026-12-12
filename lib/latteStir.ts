@@ -49,3 +49,14 @@ export const settleBlob = (blob: Blob): Blob => {
 
 export const isResting = (blob: Blob) =>
   Math.hypot(blob.x, blob.y) < restDistance && Math.hypot(blob.vx, blob.vy) < restSpeed;
+
+// settleBlob は 60Hz の 1 コマぶん進める。経った時間を、何コマぶん進めるかに直す。
+// 1 コマに満たない半端な時間は次に持ち越す。久しぶりに戻ったときに一気に飛ばないよう、上限を決める
+const frameMs = 1000 / 60;
+const maxSteps = 10;
+
+export const stepsFor = (elapsedMs: number, carry: number) => {
+  const frames = carry + elapsedMs / frameMs;
+  const steps = Math.min(maxSteps, Math.floor(frames));
+  return { steps, carry: steps === maxSteps ? 0 : frames - steps };
+};

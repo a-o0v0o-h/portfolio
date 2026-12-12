@@ -9,14 +9,9 @@ const motionClassNames: Record<LikeMotion, string> = {
   dance: 'animate-like-dance',
   hop: 'animate-like-hop',
   squish: 'animate-like-squish',
-  steam: '',
+  heart: '',
+  puff: 'animate-like-puff',
 };
-
-const steamClassNames = [
-  'left-1/4 animate-steam-1',
-  'left-1/2 animate-steam-2',
-  'left-3/4 animate-steam-3',
-];
 
 type Props = {
   label: string;
@@ -39,17 +34,21 @@ export const LikeBadge = ({ label, motion }: Props) => {
         className={`block ${playing ? motionClassNames[motion] : ''} motion-reduce:animate-none`}
       >
         <Badge>{label}</Badge>
-        {/* 湯気は上の段のバッジの文字にかからないよう、バッジの後ろを通す */}
-        {playing &&
-          motion === 'steam' &&
-          steamClassNames.map((steamClassName) => (
-            <span
-              key={steamClassName}
-              aria-hidden
-              data-steam
-              className={`absolute bottom-full -z-10 mb-0.5 h-4 w-1.5 -translate-x-1/2 rounded-full bg-text-sub/40 motion-reduce:hidden ${steamClassName}`}
-            />
-          ))}
+        {/* ラテアートは上の段のバッジに隠れないよう手前に出す */}
+        {playing && motion === 'heart' && (
+          <span
+            aria-hidden
+            data-latte-heart
+            className="absolute bottom-full left-1/2 z-10 mb-0.5 grid size-6 -translate-x-1/2 animate-latte-heart place-items-center rounded-full bg-tape-cocoa motion-reduce:hidden"
+          >
+            <svg viewBox="0 0 16 16" className="size-3.5 text-foam">
+              <path
+                d="M8 14 C3 10.5 1 8 1 5.2 C1 3 2.8 1.5 4.7 1.5 C6.1 1.5 7.3 2.3 8 3.5 C8.7 2.3 9.9 1.5 11.3 1.5 C13.2 1.5 15 3 15 5.2 C15 8 13 10.5 8 14 Z"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+        )}
       </span>
     </button>
   );

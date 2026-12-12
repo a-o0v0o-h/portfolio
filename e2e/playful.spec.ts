@@ -71,8 +71,8 @@ test('好きなもののバッジを押すと、それぞれ動く', async ({ pa
     await badge.scrollIntoViewIfNeeded();
     await expect(async () => {
       await badge.click();
-      if (motion === 'steam') {
-        await expect(badge.locator('[data-steam]')).toHaveCount(3, { timeout: 500 });
+      if (motion === 'heart') {
+        await expect(badge.locator('[data-latte-heart]')).toBeVisible({ timeout: 500 });
       } else {
         const playing = await badge.evaluate(
           (element) =>

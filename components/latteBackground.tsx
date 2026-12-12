@@ -9,6 +9,7 @@ import {
   pushBlob,
   restingBlob,
   settleBlob,
+  stepsFor,
 } from '@/lib/latteStir';
 
 // place は置き場所と大きさで、指でかき混ぜるとこの外側ごと動く。look は色とゆっくり漂う動き
@@ -35,14 +36,26 @@ export const LatteBackground = () => {
     let states: Blob[] = blobs.map(() => restingBlob);
     let lastPoint: Point | null = null;
     let frame = 0;
+    let lastTime: number | null = null;
+    let carry = 0;
 
-    const draw = () => {
-      states = states.map(settleBlob);
+    // 画面の書き換えの速さ（60Hz・120Hz）や重さで戻る速さが変わらないよう、経った時間のぶんだけ進める
+    const draw = (time: number) => {
+      const next = stepsFor(lastTime === null ? 0 : time - lastTime, carry);
+      carry = next.carry;
+      lastTime = time;
+      for (let step = 0; step < next.steps; step += 1) states = states.map(settleBlob);
       states.forEach((state, index) => {
         const element = places.current[index];
         if (element) element.style.transform = `translate3d(${state.x}px, ${state.y}px, 0)`;
       });
-      frame = states.every(isResting) ? 0 : requestAnimationFrame(draw);
+      if (states.every(isResting)) {
+        frame = 0;
+        lastTime = null;
+        carry = 0;
+        return;
+      }
+      frame = requestAnimationFrame(draw);
     };
 
     const stir = (point: Point) => {
