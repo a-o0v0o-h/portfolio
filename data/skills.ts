@@ -27,19 +27,22 @@ export const skillGroups = [
         name: 'Next.js',
         periods: [['2021-06', '2022-03'], ['2023-04', '2024-09'], ['2025-01']],
       },
-      { name: 'React Native・Expo', periods: [['2026-11']] },
+      { name: 'React Native', periods: [['2026-11']] },
+      { name: 'Expo', periods: [['2026-11']] },
       { name: 'Tailwind CSS', periods: [['2026-03']] },
-      {
-        name: 'Redux Toolkit・styled-components・Storybook',
-        periods: [['2024-10', '2026-12']],
-      },
+      { name: 'Redux Toolkit', periods: [['2024-10', '2026-12']] },
+      { name: 'styled-components', periods: [['2024-10', '2026-12']] },
+      { name: 'Storybook', periods: [['2024-10', '2026-12']] },
     ],
   },
   {
     name: 'データベース・サービス',
     skills: [
-      { name: 'MySQL・BigQuery', periods: [['2024-10', '2026-12']] },
-      { name: 'PostgreSQL・Supabase', periods: [['2021-06', '2022-03'], ['2025-01']] },
+      { name: 'MySQL', periods: [['2024-10', '2026-12']] },
+      { name: 'BigQuery', periods: [['2024-10', '2026-12']] },
+      // Supabase のデータベースも PostgreSQL なので、PostgreSQL には Supabase の期間も入れる
+      { name: 'PostgreSQL', periods: [['2021-06', '2022-03'], ['2025-01']] },
+      { name: 'Supabase', periods: [['2025-01']] },
       { name: 'Prisma', periods: [['2025-01']] },
     ],
   },
@@ -48,8 +51,10 @@ export const skillGroups = [
     skills: [
       { name: 'Git / GitHub', periods: [['2020-04']] },
       { name: 'Jest', periods: [['2024-10']] },
-      { name: 'Vitest・Playwright', periods: [['2026-03']] },
-      { name: 'OpenAI API・Claude Code', periods: [['2026-02']] },
+      { name: 'Vitest', periods: [['2026-03']] },
+      { name: 'Playwright', periods: [['2026-03']] },
+      { name: 'OpenAI API', periods: [['2026-03']] },
+      { name: 'Claude Code', periods: [['2026-02']] },
     ],
   },
 ] satisfies {

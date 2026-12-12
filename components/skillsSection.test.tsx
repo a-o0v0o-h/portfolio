@@ -33,7 +33,7 @@ describe('SkillsSection', () => {
   it('経験の長さを今日の日付から出して、年数の文字で読めるようにする', () => {
     expect(findItem('JavaScript')).toContain('>6年9か月</span>');
     expect(findItem('Go')).toContain('>3年1か月</span>');
-    expect(findItem('React Native・Expo')).toContain('>2か月</span>');
+    expect(findItem('React Native')).toContain('>2か月</span>');
   });
 
   it('豆は 1 年で 1 つ、半端は薄い豆か枠だけの豆にして、読み上げない', () => {
