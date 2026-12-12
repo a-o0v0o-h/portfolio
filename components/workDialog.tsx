@@ -33,11 +33,13 @@ const Chevron = ({ direction }: { direction: 'left' | 'right' }) => (
   </svg>
 );
 
+// PC の前後ボタンは、どの作品でも同じ高さに出るよう、画像の真ん中にそろえる。
+// 詳細の幅は 640 で決まっているので、上の余白 72 ＋ 画像の高さ 302 の半分で 223
 // 縦のスクロールとまちがえないよう、横にはっきり動かしたときだけ移る
 const swipeDistance = 50;
 
 const moveButton =
-  'flex size-12 flex-none cursor-pointer items-center justify-center rounded-full text-text hover:bg-accent/60 md:absolute md:top-1/2 md:-translate-y-1/2 md:border md:border-glass-line md:bg-card/90 md:shadow-glass md:backdrop-blur-glass';
+  'flex size-12 flex-none cursor-pointer items-center justify-center rounded-full text-text hover:bg-accent/60 md:absolute md:top-[223px] md:-translate-y-1/2 md:border md:border-glass-line md:bg-card/90 md:shadow-glass md:backdrop-blur-glass';
 
 export const WorkDialog = ({
   dialogRef,
@@ -53,7 +55,8 @@ export const WorkDialog = ({
   const touchStart = useRef({ x: 0, y: 0 });
 
   return (
-    // PC では左右に前後のボタンを出すため、dialog は透明な枠にして、中の白い地を詳細にする
+    // PC では左右に前後のボタンを出すため、dialog は透明な枠にして、中の白い地を詳細にする。
+    // 作品で詳細の高さがちがっても位置がずれないよう、PC は上の端、スマホは高さを決めておく
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
@@ -76,9 +79,9 @@ export const WorkDialog = ({
         if (dx < 0) onNext();
         else onPrev();
       }}
-      className="m-auto w-full max-w-192 bg-transparent text-text backdrop:bg-text/40 max-md:mb-0 max-md:max-w-none md:px-16"
+      className="m-auto w-full max-w-192 bg-transparent text-text backdrop:bg-text/40 max-md:mb-0 max-md:h-[85dvh] max-md:max-w-none md:mt-[max(1.5rem,calc(50dvh-330px))] md:px-16"
     >
-      <div className="relative flex flex-col gap-5 rounded-card border border-glass-line bg-card/90 px-5 pt-17 pb-4 shadow-glass backdrop-blur-glass max-md:rounded-b-none md:px-8 md:pt-18 md:pb-8">
+      <div className="relative flex flex-col gap-5 max-md:min-h-full rounded-card border border-glass-line bg-card/90 px-5 pt-17 pb-4 shadow-glass backdrop-blur-glass max-md:rounded-b-none md:px-8 md:pt-18 md:pb-8">
         <button
           type="button"
           aria-label="閉じる"
@@ -130,7 +133,7 @@ export const WorkDialog = ({
           ))}
         </ul>
         {/* スマホは下の段に並べ、PC は詳細の左右の外に出す */}
-        <div className="flex items-center justify-between border-t border-glass-line pt-2 md:contents">
+        <div className="mt-auto flex items-center justify-between border-t border-glass-line pt-2 md:contents">
           <button
             type="button"
             aria-label={`前の作品（${prevName}）`}

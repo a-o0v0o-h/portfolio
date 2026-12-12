@@ -172,3 +172,23 @@ test('スマホでは詳細を左右にスワイプして、前後の作品に�
   await swipe({ x: 300, y: 700 }, { x: 220, y: 300 });
   await expect(dialog).toHaveAccessibleName(works[0].name);
 });
+
+test('前後に移っても、詳細の上の端と前後のボタンの位置は変わらない', async ({ page }) => {
+  await page.getByRole('button', { name: cardName(works[0].name) }).click();
+  const dialog = page.getByRole('dialog');
+  const positions = [];
+  for (const work of works) {
+    await expect(dialog).toHaveAccessibleName(work.name);
+    const next = dialog.getByRole('button', { name: /^次の作品/ });
+    const [panel, button] = await Promise.all([
+      dialog.locator('> div').boundingBox(),
+      next.boundingBox(),
+    ]);
+    expect(panel).not.toBeNull();
+    expect(button).not.toBeNull();
+    if (!panel || !button) return;
+    positions.push({ top: Math.round(panel.y), button: Math.round(button.y) });
+    await next.click();
+  }
+  for (const position of positions) expect(position).toEqual(positions[0]);
+});
