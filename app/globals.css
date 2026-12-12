@@ -29,8 +29,8 @@
 
   --color-layer-foam: rgb(255 250 242 / 0.55);
   --color-layer-espresso: rgb(86 56 36 / 0.82);
+  --color-layer-swirl: rgb(156 112 78 / 0.62);
   --color-layer-milk: rgb(240 225 205 / 0.5);
-  --color-layer-milk-deep: rgb(201 164 126 / 0.65);
   --color-on-espresso: #fbf3e8;
 
   --text-heading: 30px;
@@ -125,33 +125,29 @@
   );
 }
 
-/* セクションの背景はカフェラテの層にする。色は @theme の layer-* で、どれも少し透かして後ろでゆれる泡を見せる。
-   いちばん下の層だけ、ミルクから濃いめのミルクへだんだん濃くする。
-   bg-layer-milk-deep はテーマの色から作られるので、名前を分けて重ならないようにする */
-@utility bg-layer-milk-to-deep {
-  background-image: linear-gradient(var(--color-layer-milk), var(--color-layer-milk-deep));
-}
+/* セクションの背景はカフェラテの層にする。上から泡・エスプレッソ・まざりかけ・ミルクの順で、色は @theme の layer-*。
+   どれも少し透かして、後ろでゆれる泡を見せる */
 
-/* 層の上のふちを、ラテを注いだときのようなゆるい波にしてぼかす。
-   波の形は latte-edge-1〜3 で層ごとに変える */
+/* 層の上のふちを、ラテを注いだときのようなゆるい波にして、となりの層と溶けあうくらい大きくぼかす。
+   ぼかしが帯の上下で切れないよう、帯は 400 の高さにして波をまんなかに置く。波の形は latte-edge-1〜3 で層ごとに変える */
 @utility mask-latte-edge {
-  mask-image: var(--latte-edge), linear-gradient(transparent 159px, #000 159px);
+  mask-image: var(--latte-edge), linear-gradient(transparent 399px, #000 399px);
   mask-size:
-    100% 160px,
+    100% 400px,
     100% 100%;
   mask-repeat: no-repeat;
 }
 
 @utility latte-edge-1 {
-  --latte-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M-60 92C240 62 520 62 760 84S1100 102 1260 76V240H-60Z'/%3E%3C/svg%3E");
+  --latte-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='-200' y='-200' width='1600' height='1000'%3E%3CfeGaussianBlur stdDeviation='36'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M-60 212C240 182 520 182 760 204S1100 222 1260 196V600H-60Z'/%3E%3C/svg%3E");
 }
 
 @utility latte-edge-2 {
-  --latte-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M-60 74C200 98 480 100 700 82S1060 60 1260 86V240H-60Z'/%3E%3C/svg%3E");
+  --latte-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='-200' y='-200' width='1600' height='1000'%3E%3CfeGaussianBlur stdDeviation='36'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M-60 194C200 218 480 220 700 202S1060 180 1260 206V600H-60Z'/%3E%3C/svg%3E");
 }
 
 @utility latte-edge-3 {
-  --latte-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M-60 86C300 102 560 64 820 72S1120 98 1260 82V240H-60Z'/%3E%3C/svg%3E");
+  --latte-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'%3E%3Cfilter id='b' filterUnits='userSpaceOnUse' x='-200' y='-200' width='1600' height='1000'%3E%3CfeGaussianBlur stdDeviation='36'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M-60 206C300 222 560 184 820 192S1120 218 1260 202V600H-60Z'/%3E%3C/svg%3E");
 }
 
 /* 波の上にのぞく、上の層の色。波の形を逆さに使って、波より上だけに敷く。

@@ -18,6 +18,15 @@ test('横にはみ出さない', async ({ page }) => {
   expect(overflow).toBe(0);
 });
 
+test('端でさらにスクロールしても、ページが伸びて下地のすき間が見えない', async ({ page }) => {
+  await page.goto('/');
+
+  const overscroll = await page.evaluate(
+    () => getComputedStyle(document.documentElement).overscrollBehaviorY,
+  );
+  expect(overscroll).toBe('none');
+});
+
 test('ないページは 404 を返す', async ({ page }) => {
   const response = await page.goto('/not-found-page');
 

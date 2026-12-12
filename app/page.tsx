@@ -35,10 +35,10 @@ const Home = () => {
         <LatteLayer id="works" layer="espresso">
           <WorksSection />
         </LatteLayer>
-        <LatteLayer id="skills" layer="milk">
+        <LatteLayer id="skills" layer="swirl">
           <DailySkillsSection />
         </LatteLayer>
-        <LatteLayer id="career" layer="milkDeep">
+        <LatteLayer id="career" layer="milk">
           <DailyCareerSection />
         </LatteLayer>
       </main>
