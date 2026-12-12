@@ -34,6 +34,8 @@
   --text-body--line-height: 1.7;
   --text-small: 13px;
   --text-small--line-height: 1.6;
+  --text-xs: 11px;
+  --text-xs--line-height: 1.4;
 
   --tracking-base: 0.02em;
   --tracking-label: 0.08em;
@@ -111,6 +113,17 @@
     var(--color-background) 55%,
     var(--color-latte-rim) 85%,
     var(--color-latte-edge) 100%
+  );
+}
+
+@utility bg-foam-cup {
+  background-image: radial-gradient(
+    circle,
+    var(--color-foam) 0%,
+    var(--color-foam-soft) 45%,
+    var(--color-coffee-soft) 62%,
+    var(--color-coffee) 74%,
+    transparent 76%
   );
 }
 
