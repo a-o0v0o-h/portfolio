@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
-import { type Work } from '@/data/works';
+import { InProgressLabel } from '@/components/inProgressLabel';
+import { isInProgress, type Work } from '@/data/works';
 
 type Props = {
   work: Work;
@@ -33,8 +34,11 @@ export const WorkCard = ({ work, number, onOpen, tape, className = '' }: Props) 
         className="aspect-1200/630 w-full rounded-xs object-cover"
       />
       <span className="flex flex-col gap-1 px-1 pt-3">
-        <span className="text-small text-primary-text">
-          No.{String(number).padStart(2, '0')} ・ {work.kind}
+        <span className="flex items-center gap-2 text-small text-primary-text">
+          <span>
+            No.{String(number).padStart(2, '0')} ・ {work.kind}
+          </span>
+          {isInProgress(work) && <InProgressLabel />}
         </span>
         <span className="text-large">{work.name}</span>
         <span className="text-small text-text-sub">{work.summary}</span>

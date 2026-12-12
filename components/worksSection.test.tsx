@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import { WorksSection } from '@/components/worksSection';
-import { works } from '@/data/works';
+import { isInProgress, works } from '@/data/works';
 
 const html = renderToStaticMarkup(<WorksSection />);
 
@@ -25,6 +25,15 @@ describe('WorksSection', () => {
       expect(card[1]).toContain(`No.0${index + 1} ・ ${work.kind}`);
       expect(card[1]).toContain(`>${work.name}</span>`);
       expect(card[1]).toContain(`>${work.summary}</span>`);
+    });
+  });
+
+  it('作っている途中の作品のカードだけ、種類の横に「開発中」と出す', () => {
+    const cards = [...html.matchAll(/<button [^>]*aria-haspopup="dialog"[^>]*>(.*?)<\/button>/g)];
+    works.forEach((work, index) => {
+      const label = new RegExp(`${work.kind}</span><span [^>]*>開発中</span>`);
+      if (isInProgress(work)) expect(cards[index][1]).toMatch(label);
+      else expect(cards[index][1]).not.toContain('開発中');
     });
   });
 

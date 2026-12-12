@@ -60,3 +60,6 @@ export const works = [
 ];
 
 export type Work = (typeof works)[number];
+
+// 期間の終わりが空いている（「2026.11-」のような）作品は、まだ作っている途中
+export const isInProgress = (work: Work) => work.period.endsWith('-');
