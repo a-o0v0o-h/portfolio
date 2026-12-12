@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Kosugi_Maru } from 'next/font/google';
 import localFont from 'next/font/local';
 
+import { BrowserBarColor } from '@/components/browserBarColor';
 import { LatteBackground } from '@/components/latteBackground';
 
 import './globals.css';
@@ -31,9 +32,10 @@ const RootLayout = ({ children }: LayoutProps<'/'>) => {
   return (
     <html
       lang="ja"
-      className={`${zenKakuGothicNew.variable} ${kosugiMaru.variable} h-full snap-y snap-proximity scroll-smooth overscroll-y-none bg-background antialiased motion-reduce:scroll-auto`}
+      className={`${zenKakuGothicNew.variable} ${kosugiMaru.variable} h-full snap-y snap-proximity scroll-smooth overscroll-y-none antialiased motion-reduce:scroll-auto`}
     >
-      <body className="flex min-h-full flex-col font-sans text-body tracking-base text-text">
+      <body className="flex min-h-full flex-col bg-bar-foam font-sans text-body tracking-base text-text data-[bar=espresso]:bg-bar-espresso data-[bar=milk]:bg-bar-milk data-[bar=swirl]:bg-bar-swirl">
+        <BrowserBarColor />
         <LatteBackground />
         {children}
       </body>

@@ -39,7 +39,11 @@ export const LatteLayer = ({ id, layer, children }: Props) => {
   const { edge, above, body, width } = layers[layer];
   const landing = above ? '-scroll-mt-64' : '';
   return (
-    <div id={id} className={`relative grid min-h-svh snap-start grid-cols-1 ${edge} ${landing}`}>
+    <div
+      id={id}
+      data-latte-layer={layer}
+      className={`relative grid min-h-svh snap-start grid-cols-1 ${edge} ${landing}`}
+    >
       {above && (
         <div
           aria-hidden

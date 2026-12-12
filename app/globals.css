@@ -32,6 +32,12 @@
   --color-layer-swirl: rgb(156 112 78 / 0.62);
   --color-layer-milk: rgb(240 225 205 / 0.5);
 
+  /* iPhone の Safari が上と下のバーに塗る色。半透明の層を動く背景に重ねた、画面のいちばん上の色に合わせる */
+  --color-bar-foam: #eedecb;
+  --color-bar-espresso: #6d503a;
+  --color-bar-swirl: #b38c6a;
+  --color-bar-milk: #e3ceb3;
+
   --color-tape-milk: #f3e6d3;
   --color-tape-milk-line: #dcc3a3;
   --color-tape-caramel: #c99a6b;
@@ -157,9 +163,12 @@
 }
 
 /* 波の上にのぞく、上の層の色。波の形を逆さに使って、波より上だけに敷く。
-   帯ぜんぶに敷くと、波の下で 2 色が重なって濃い線が出る */
+   帯ぜんぶに敷くと、波の下で 2 色が重なって濃い線が出る。
+   大きさを決めないと、Safari は波の絵を横幅に合わせた 3:1 で縦にくり返し、スマホで帯と線が出る */
 @utility mask-latte-edge-above {
   mask-image: var(--latte-edge), linear-gradient(#000 0 0);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
   mask-composite: exclude;
 }
 
