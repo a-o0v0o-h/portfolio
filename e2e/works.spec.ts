@@ -68,7 +68,9 @@ test('スマホでは横にすべらせて、最後のカードまで見られ�
   expect(pageWidth).toBeLessThanOrEqual(viewport.width);
 });
 
-test('カードを押すと詳細が開き、✕・Esc・まわりを押すと閉じる', async ({ page }) => {
+test('カードを押すと詳細が開き、✕・Esc・（PC は）まわりを押すと閉じる', async ({
+  page,
+}, testInfo) => {
   const work = works[0];
   const card = page.getByRole('button', { name: cardName(work.name) });
   const dialog = page.getByRole('dialog', { name: work.name });
@@ -76,8 +78,9 @@ test('カードを押すと詳細が開き、✕・Esc・まわりを押すと�
   const closers = [
     () => dialog.getByRole('button', { name: '閉じる' }).click(),
     () => page.keyboard.press('Escape'),
-    () => page.mouse.click(4, 4),
   ];
+  // スマホは全画面で、まわりがないため
+  if (testInfo.project.name === 'pc') closers.push(() => page.mouse.click(4, 4));
   for (const close of closers) {
     await card.click();
     await expect(dialog).toBeVisible();
@@ -142,8 +145,13 @@ test('詳細の中で、ボタンと ← → キーで前後の作品に移れ�
   await expect(dialog).toHaveAccessibleName(works[last].name);
 });
 
-test('スマホでは詳細を左右にスワイプして、前後の作品に移れる', async ({ page, isMobile }) => {
+test('スマホでは詳細を左右にスワイプして前後の作品に移れ、いちばん上で下にスワイプすると閉じる', async ({
+  page,
+  isMobile,
+}) => {
   test.skip(!isMobile, 'スマホだけ');
+  // 詳細の中をスクロールできるよう、画面を低くする
+  await page.setViewportSize({ width: 375, height: 560 });
   await page.getByRole('button', { name: cardName(works[0].name) }).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toHaveAccessibleName(works[0].name);
@@ -163,14 +171,23 @@ test('スマホでは詳細を左右にスワイプして、前後の作品に�
       { from, to },
     );
 
-  await swipe({ x: 300, y: 600 }, { x: 100, y: 610 });
+  await swipe({ x: 300, y: 300 }, { x: 100, y: 310 });
   await expect(dialog).toHaveAccessibleName(works[1].name);
-  await swipe({ x: 100, y: 600 }, { x: 300, y: 590 });
+  await swipe({ x: 100, y: 300 }, { x: 300, y: 290 });
   await expect(dialog).toHaveAccessibleName(works[0].name);
 
   // 縦に大きく動かしたときは、スクロールとみなして移らない
-  await swipe({ x: 300, y: 700 }, { x: 220, y: 300 });
+  await swipe({ x: 300, y: 500 }, { x: 220, y: 100 });
   await expect(dialog).toHaveAccessibleName(works[0].name);
+
+  // 読んでいる途中で下ろしたときは、上へのスクロールとみなして閉じない
+  await dialog.evaluate((element) => element.scrollTo({ top: 100 }));
+  await swipe({ x: 200, y: 100 }, { x: 210, y: 400 });
+  await expect(dialog).toBeVisible();
+
+  await dialog.evaluate((element) => element.scrollTo({ top: 0 }));
+  await swipe({ x: 200, y: 100 }, { x: 210, y: 400 });
+  await expect(dialog).toBeHidden();
 });
 
 test('前後に移っても、詳細の上の端と前後のボタンの位置は変わらない', async ({ page }) => {
@@ -193,7 +210,7 @@ test('前後に移っても、詳細の上の端と前後のボタンの位置�
   for (const position of positions) expect(position).toEqual(positions[0]);
 });
 
-test('画面が低くても、スクロールせずに前後のボタンを押せる', async ({ page }) => {
+test('画面が低くても、スクロールせずに閉じるボタンと前後のボタンを押せる', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 560 });
   await page.getByRole('button', { name: cardName(works[0].name) }).click();
   const dialog = page.getByRole('dialog');
@@ -201,6 +218,8 @@ test('画面が低くても、スクロールせずに前後のボタンを押�
     await expect(dialog).toHaveAccessibleName(work.name);
     const next = dialog.getByRole('button', { name: /^次の作品/ });
     await expect(next).toBeInViewport({ ratio: 1 });
+    await dialog.evaluate((element) => element.scrollTo({ top: element.scrollHeight }));
+    await expect(dialog.getByRole('button', { name: '閉じる' })).toBeInViewport({ ratio: 1 });
     await next.click();
   }
 });
