@@ -43,6 +43,20 @@ export const works = [
       alt: 'Wepico の画面。候補の「箱根」にアリをつけるカードと、決まった候補の一覧が出ている',
     },
   },
+  {
+    id: 'portfolio',
+    name: 'ポートフォリオ',
+    period: '2026.12',
+    kind: 'Web サイト',
+    summary: 'カフェラテの層をめぐる、このサイト',
+    description:
+      'カフェをテーマにした、このポートフォリオサイト。スクロールすると、カフェラテのように背景の層が変わります。AI 開発では人間のレビューがボトルネックになっているとの考えから、開発とコードのレビューを AI に任せ、成果物（画面）のみを人がレビューする進め方を実験的に試しました。そのぶん、テスト・CI・脆弱性のチェックは入念にしています。',
+    tech: ['Next.js', 'Tailwind CSS', 'Vitest', 'Playwright', 'Claude Code'],
+    image: {
+      src: '/images/works/portfolio.jpg',
+      alt: 'このポートフォリオの画面。PC ではプロフィール、スマホでは個人開発の一覧が出ている',
+    },
+  },
 ];
 
 export type Work = (typeof works)[number];

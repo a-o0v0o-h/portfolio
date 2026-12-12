@@ -25,20 +25,35 @@ test('作ったもののセクションに、カードがデータの順で並�
   }
 });
 
-test('PC では 3 枚が横 1 列に並ぶ', async ({ page, isMobile }) => {
+test('PC では 3 枚ずつ横に並び、3 枚に満たない段はまんなかに寄せる', async ({ page, isMobile }) => {
   test.skip(isMobile, 'PC だけ');
   const section = page.getByRole('region', { name: '個人開発' });
+  const list = await section.getByRole('list').boundingBox();
+  expect(list).not.toBeNull();
+  if (!list) return;
+
+  const items = section.getByRole('listitem');
+  await expect(items).toHaveCount(works.length + 1);
   const boxes = [];
-  for (const work of works) {
-    const box = await section.getByRole('button', { name: cardName(work.name) }).boundingBox();
+  for (const item of await items.all()) {
+    const box = await item.boundingBox();
     expect(box).not.toBeNull();
     if (!box) return;
     boxes.push(box);
   }
-  for (let index = 1; index < boxes.length; index++) {
-    expect(boxes[index].x).toBeGreaterThan(boxes[index - 1].x + boxes[index - 1].width - 20);
-    expect(Math.abs(boxes[index].y - boxes[0].y)).toBeLessThan(boxes[0].height / 2);
+  const rows = [boxes.slice(0, 3), boxes.slice(3)];
+  for (const row of rows) {
+    for (let index = 1; index < row.length; index++) {
+      expect(row[index].x).toBeGreaterThan(row[index - 1].x + row[index - 1].width - 20);
+      expect(Math.abs(row[index].y - row[0].y)).toBeLessThan(row[0].height / 2);
+    }
   }
+  expect(rows[1][0].y).toBeGreaterThan(rows[0][0].y + rows[0][0].height / 2);
+
+  const last = rows[1];
+  const left = last[0].x - list.x;
+  const right = list.x + list.width - (last.at(-1)?.x ?? 0) - (last.at(-1)?.width ?? 0);
+  expect(Math.abs(left - right)).toBeLessThan(20);
 });
 
 test('スマホでは縦に 1 枚ずつ並び、画面の横にはみ出さない', async ({ page, isMobile }) => {
