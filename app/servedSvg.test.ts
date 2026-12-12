@@ -3,14 +3,17 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-// public/ の SVG はサイトからそのまま配られ、URL を直に開くとサイトのページとして動く。
+// public/ の SVG とタブのアイコン（app/icon.svg）はサイトからそのまま配られ、URL を直に開くとサイトのページとして動く。
 // 中に動くものや外への読み込みが紛れ込んでいないかを、置くたびに確かめる
-const publicDirectory = join(import.meta.dirname, '..', 'public');
-const svgFiles = readdirSync(publicDirectory, { recursive: true, encoding: 'utf8' })
-  .filter((file) => file.endsWith('.svg'))
-  .map((file) => ({ file, content: readFileSync(join(publicDirectory, file), 'utf8') }));
+const rootDirectory = join(import.meta.dirname, '..');
+const svgFiles = [
+  ...readdirSync(join(rootDirectory, 'public'), { recursive: true, encoding: 'utf8' })
+    .filter((file) => file.endsWith('.svg'))
+    .map((file) => join('public', file)),
+  join('app', 'icon.svg'),
+].map((file) => ({ file, content: readFileSync(join(rootDirectory, file), 'utf8') }));
 
-describe('public/ の SVG', () => {
+describe('サイトから配る SVG', () => {
   it('調べる SVG がある', () => {
     expect(svgFiles.length).toBeGreaterThan(0);
   });
