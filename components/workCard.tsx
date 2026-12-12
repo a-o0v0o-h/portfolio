@@ -72,11 +72,31 @@ export const WorkCard = ({ work, number, className = '' }: Props) => {
             sizes="(min-width: 768px) 576px, 100vw"
             className="aspect-1200/630 w-full rounded-frame border border-glass-line object-cover"
           />
-          <div className="flex flex-col gap-1">
-            <h3 id={titleId} className="text-large md:text-heading">
-              {work.name}
-            </h3>
-            <p className="text-small text-text-sub">開発期間 {work.period}</p>
+          <div className="flex flex-col gap-2">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h3 id={titleId} className="text-large md:text-heading">
+                {work.name}
+              </h3>
+              <p className="text-small text-text-sub">
+                <span className="sr-only">開発期間 </span>
+                {work.period}
+              </p>
+            </div>
+            {/* 見た目は文字のリンクにして、押せる高さ 48 は上下の余白でとる */}
+            {work.url && (
+              <a
+                href={work.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="アプリを開く（新しいタブで開く）"
+                className="group -my-3 inline-flex items-center gap-1 self-start py-3 text-primary-text"
+              >
+                <span className="underline underline-offset-4 group-hover:no-underline">
+                  アプリを開く
+                </span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </div>
           <p className="text-text-sub">{work.description}</p>
           <ul aria-label="使った技術" className="flex flex-wrap gap-2">
@@ -86,17 +106,6 @@ export const WorkCard = ({ work, number, className = '' }: Props) => {
               </li>
             ))}
           </ul>
-          {work.url && (
-            <a
-              href={work.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="アプリを開く（新しいタブで開く）"
-              className="inline-flex h-12 items-center gap-2 self-start rounded-full bg-primary px-6 text-on-primary shadow-button hover:bg-primary-text"
-            >
-              アプリを開く<span aria-hidden="true">↗</span>
-            </a>
-          )}
         </div>
       </dialog>
     </>

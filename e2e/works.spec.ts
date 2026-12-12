@@ -83,7 +83,7 @@ test('カードを押すと詳細が開き、✕・Esc・まわりを押すと�
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole('heading', { level: 3, name: work.name })).toBeVisible();
     await expect(dialog.getByText(work.description)).toBeVisible();
-    await expect(dialog.getByText(`開発期間 ${work.period}`)).toBeVisible();
+    await expect(dialog.getByText(work.period)).toBeVisible();
     await expect(dialog.getByRole('list', { name: '使った技術' }).getByRole('listitem')).toHaveText(
       work.tech,
     );

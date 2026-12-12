@@ -5,7 +5,7 @@ export const works = [
     name: '結婚式受付アプリ',
     period: '2025.01-03',
     kind: 'Web アプリ',
-    summary: '受付も席次もスマホで見られる結婚式のアプリ',
+    summary: '受付も案内もスマホで！結婚式用のアプリ',
     description:
       '結婚式に来てくれる人が、自分のスマホで当日の流れ・席・料理・泊まるホテルの案内を見られるアプリ。受付では一人ひとりの QR コードを読み取り、来た人を管理画面で記録します。',
     tech: ['Next.js', 'Prisma', 'Supabase', 'Yamada UI', 'Jotai', 'SWR'],

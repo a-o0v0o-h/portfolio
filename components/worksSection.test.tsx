@@ -41,13 +41,15 @@ describe('WorksSection', () => {
     }
   });
 
-  it('作ったものごとに、名前を見出しにして開発期間を添えた詳細を用意する', () => {
+  it('作ったものごとに、名前を見出しにして、横に開発期間を添えた詳細を用意する', () => {
     for (const work of works) {
       const dialog = dialogOf(work.id);
       expect(dialog).toMatch(
         new RegExp(`<h3 id="work-${work.id}-title"[^>]*>${escape(work.name)}</h3>`),
       );
-      expect(dialog).toMatch(new RegExp(`<p [^>]*>開発期間 ${escape(work.period)}</p>`));
+      expect(dialog).toMatch(
+        new RegExp(`<p [^>]*><span class="sr-only">開発期間 </span>${escape(work.period)}</p>`),
+      );
       expect(dialog).toContain(`<p class="text-text-sub">${work.description}</p>`);
       expect(dialog).toMatch(new RegExp(`<img [^>]*alt="${escape(work.image.alt)}"`));
       expect(dialog).toMatch(/<button [^>]*aria-label="閉じる"/);
