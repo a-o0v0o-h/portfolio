@@ -40,15 +40,11 @@ type Props = {
 export const SkillsSection = ({ today }: Props) => {
   return (
     <section aria-labelledby="skills-heading">
-      <GlassCard className="relative flex flex-col gap-7 overflow-hidden p-6 sm:p-10">
-        <div
-          aria-hidden="true"
-          className="absolute -top-11.5 -right-11.5 size-37.5 rounded-full bg-foam-cup"
-        />
-        <h2 id="skills-heading" className="relative text-heading">
+      <GlassCard className="flex flex-col gap-7 p-6 sm:p-10">
+        <h2 id="skills-heading" className="text-heading">
           スキル
         </h2>
-        <div className="relative grid gap-y-7 sm:grid-cols-2 sm:gap-x-10">
+        <div className="grid gap-y-7 sm:grid-cols-2 sm:gap-x-10">
           {skillGroups.map((group) => (
             <div key={group.name} className="flex flex-col gap-2">
               <h3 className="mb-1 border-b border-divider pb-1.5 text-primary-text">

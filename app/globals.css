@@ -116,17 +116,6 @@
   );
 }
 
-@utility bg-foam-cup {
-  background-image: radial-gradient(
-    circle,
-    var(--color-foam) 0%,
-    var(--color-foam-soft) 45%,
-    var(--color-coffee-soft) 62%,
-    var(--color-coffee) 74%,
-    transparent 76%
-  );
-}
-
 @utility grid-cols-label {
   grid-template-columns: 88px 1fr;
 }

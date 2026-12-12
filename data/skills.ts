@@ -4,7 +4,7 @@ export const skillGroups = [
   {
     name: '言語',
     skills: [
-      { name: 'JavaScript', periods: [['2020-04']] },
+      { name: 'JavaScript', periods: [['2020-04', '2024-09']] },
       { name: 'TypeScript', periods: [['2023-04']] },
       {
         name: 'Go',
@@ -23,10 +23,7 @@ export const skillGroups = [
     name: 'フレームワーク・ライブラリ',
     skills: [
       { name: 'React', periods: [['2021-06']] },
-      {
-        name: 'Next.js',
-        periods: [['2021-06', '2022-03'], ['2023-04', '2024-09'], ['2025-01']],
-      },
+      { name: 'Next.js', periods: [['2021-06']] },
       { name: 'React Native', periods: [['2026-11']] },
       { name: 'Expo', periods: [['2026-11']] },
       { name: 'Tailwind CSS', periods: [['2026-03']] },
@@ -39,7 +36,7 @@ export const skillGroups = [
     name: 'データベース・サービス',
     skills: [
       { name: 'MySQL', periods: [['2024-10', '2026-12']] },
-      { name: 'BigQuery', periods: [['2024-10', '2026-12']] },
+      { name: 'BigQuery', periods: [['2026-11', '2026-12']] },
       // Supabase のデータベースも PostgreSQL なので、PostgreSQL には Supabase の期間も入れる
       { name: 'PostgreSQL', periods: [['2021-06', '2022-03'], ['2025-01']] },
       { name: 'Supabase', periods: [['2025-01']] },
