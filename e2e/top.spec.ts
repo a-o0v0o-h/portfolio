@@ -32,3 +32,18 @@ test('ないページは 404 を返す', async ({ page }) => {
 
   expect(response?.status()).toBe(404);
 });
+
+test('iPhone の Safari のバーに塗られる body の色が、画面の上に見えている層の色に変わる', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const body = page.locator('body');
+  await expect(body).toHaveCSS('background-color', 'rgb(238, 222, 203)');
+
+  await page.locator('#works').evaluate((element) => element.scrollIntoView());
+  await expect(body).toHaveAttribute('data-bar', 'espresso');
+  await expect(body).toHaveCSS('background-color', 'rgb(109, 80, 58)');
+
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(body).toHaveAttribute('data-bar', 'foam');
+});

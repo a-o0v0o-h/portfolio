@@ -10,10 +10,19 @@ describe('LatteLayer', () => {
         <p>中身</p>
       </LatteLayer>,
     );
-    expect(html).toMatch(/^<div id="works" class="[^"]*\bmin-h-svh\b/);
-    expect(html).toMatch(/^<div id="works" class="[^"]*\bsnap-start\b/);
+    expect(html).toMatch(/^<div id="works"[^>]* class="[^"]*\bmin-h-svh\b/);
+    expect(html).toMatch(/^<div id="works"[^>]* class="[^"]*\bsnap-start\b/);
     expect(html).toMatch(/\bbg-layer-espresso\b/);
     expect(html).toContain('<p>中身</p>');
+  });
+
+  it('画面の上に見えている層を探せるよう、層の名前をつける', () => {
+    const html = renderToStaticMarkup(
+      <LatteLayer id="works" layer="espresso">
+        <p>中身</p>
+      </LatteLayer>,
+    );
+    expect(html).toMatch(/^<div id="works" data-latte-layer="espresso"/);
   });
 
   it('波の上には、上の層の色をのぞかせる', () => {
