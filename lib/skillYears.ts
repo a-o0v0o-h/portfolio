@@ -12,13 +12,15 @@ const formatYearMonth = new Intl.DateTimeFormat('en-CA', {
   month: '2-digit',
 });
 
-// 始めた月も終えた月も 1 か月として数える
+// 始めた月も終えた月も 1 か月として数える。期間がかぶった月は 1 回だけ数える
 export const countMonths = (periods: Period[], today: Date) => {
   const current = toMonthIndex(formatYearMonth.format(today));
-  return periods.reduce((sum, [from, to]) => {
+  const months = new Set<number>();
+  for (const [from, to] of periods) {
     const end = Math.min(to ? toMonthIndex(to) : current, current);
-    return sum + Math.max(end - toMonthIndex(from) + 1, 0);
-  }, 0);
+    for (let month = toMonthIndex(from); month <= end; month++) months.add(month);
+  }
+  return months.size;
 };
 
 // 1 年で豆 1 つ。残りが半年以上なら薄い豆、半年未満なら枠だけの豆を足す

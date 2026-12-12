@@ -26,6 +26,18 @@ describe('countMonths', () => {
     expect(countMonths([['2026-12']], new Date('2026-11-30T14:59:00Z'))).toBe(0);
   });
 
+  it('期間がかぶった月は 1 回だけ数える', () => {
+    expect(
+      countMonths(
+        [
+          ['2024-10', '2026-12'],
+          ['2025-02', '2026-04'],
+        ],
+        today,
+      ),
+    ).toBe(27);
+  });
+
   it('まだ来ていない月は数えない', () => {
     expect(countMonths([['2027-03']], today)).toBe(0);
     expect(countMonths([['2026-10', '2027-05']], today)).toBe(3);
