@@ -26,7 +26,8 @@ test('ヘッダーは上に固定され、各セクションへのリンクが 1
   await expect(page.getByRole('banner')).toBeInViewport();
 });
 
-test('ヘッダーのリンクを押すと、そのセクションの頭までスクロールする', async ({ page }) => {
+// 波のある層は、波の帯をヘッダーの裏に隠すため、scroll-margin-top のぶん頭より下で止まる
+test('ヘッダーのリンクを押すと、そのセクションの止まる位置までスクロールする', async ({ page }) => {
   for (const { id, label } of [...sectionLinks].reverse()) {
     await page
       .getByRole('navigation', { name: 'ページ内のセクション' })
@@ -34,7 +35,13 @@ test('ヘッダーのリンクを押すと、そのセクションの頭まで�
       .click();
     await expect
       .poll(() =>
-        page.evaluate((target) => document.getElementById(target)?.getBoundingClientRect().top, id),
+        page.evaluate((target) => {
+          const layer = document.getElementById(target);
+          if (!layer) return null;
+          return (
+            layer.getBoundingClientRect().top - parseFloat(getComputedStyle(layer).scrollMarginTop)
+          );
+        }, id),
       )
       .toBeCloseTo(0, 0);
   }

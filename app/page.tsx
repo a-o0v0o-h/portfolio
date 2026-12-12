@@ -3,6 +3,7 @@ import { cacheLife } from 'next/cache';
 import { CareerSection } from '@/components/careerSection';
 import { LatteLayer } from '@/components/latteLayer';
 import { ProfileSection } from '@/components/profileSection';
+import { SiteFooter } from '@/components/siteFooter';
 import { SiteHeader } from '@/components/siteHeader';
 import { SkillsSection } from '@/components/skillsSection';
 import { WorksSection } from '@/components/worksSection';
@@ -41,6 +42,7 @@ const Home = () => {
           <DailyCareerSection />
         </LatteLayer>
       </main>
+      <SiteFooter />
     </>
   );
 };

@@ -125,20 +125,10 @@
   );
 }
 
-/* セクションの背景をカフェラテの層にする。どれも少し透かして、後ろでゆれる泡が見えるようにする */
-@utility bg-layer-foam {
-  background-color: var(--color-layer-foam);
-}
-
-@utility bg-layer-espresso {
-  background-color: var(--color-layer-espresso);
-}
-
-@utility bg-layer-milk {
-  background-color: var(--color-layer-milk);
-}
-
-@utility bg-layer-milk-deep {
+/* セクションの背景はカフェラテの層にする。色は @theme の layer-* で、どれも少し透かして後ろでゆれる泡を見せる。
+   いちばん下の層だけ、ミルクから濃いめのミルクへだんだん濃くする。
+   bg-layer-milk-deep はテーマの色から作られるので、名前を分けて重ならないようにする */
+@utility bg-layer-milk-to-deep {
   background-image: linear-gradient(var(--color-layer-milk), var(--color-layer-milk-deep));
 }
 

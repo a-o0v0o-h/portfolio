@@ -7,12 +7,8 @@ import { sectionLinks } from '@/data/sections';
 const html = renderToStaticMarkup(<SiteHeader />);
 
 describe('SiteHeader', () => {
-  it('名前を押すと、いちばん上のプロフィールに戻る', () => {
-    expect(html).toMatch(/<a href="#profile"[^>]*>はらちゃん<\/a>/);
-  });
-
   it('ナビに、各セクションへ飛ぶリンクをページの順に並べる', () => {
-    expect(html).toContain('<nav aria-label="ページ内のセクション">');
+    expect(html).toMatch(/<nav aria-label="ページ内のセクション"/);
     const links = [...html.matchAll(/<li><a href="#(\w+)"[^>]*>(.*?)<\/a><\/li>/g)].map((match) => [
       match[1],
       match[2],

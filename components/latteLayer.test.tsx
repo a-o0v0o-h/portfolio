@@ -26,12 +26,12 @@ describe('LatteLayer', () => {
     expect(html).toMatch(/\bmask-latte-edge\b/);
   });
 
-  it('ミルクの深い層は bg-layer-milk-deep にする', () => {
+  it('ミルクの深い層は、ミルクから濃いめのミルクへだんだん濃くする', () => {
     const html = renderToStaticMarkup(
       <LatteLayer id="career" layer="milkDeep">
         <p>中身</p>
       </LatteLayer>,
     );
-    expect(html).toMatch(/\bbg-layer-milk-deep\b/);
+    expect(html).toMatch(/\bbg-layer-milk-to-deep\b/);
   });
 });
