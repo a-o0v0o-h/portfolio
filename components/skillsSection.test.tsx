@@ -20,6 +20,10 @@ describe('SkillsSection', () => {
     expect(html).toMatch(/<h2 id="skills-heading"[^>]*>スキル<\/h2>/);
   });
 
+  it('見出しの横に、英語で「MENU」と添える', () => {
+    expect(html).toMatch(/スキル<\/h2><p lang="en"[^>]*>MENU<\/p>/);
+  });
+
   it('グループを見出しにして、データの順に技術を並べる', () => {
     const headings = [...html.matchAll(/<h3 [^>]*>(.*?)<\/h3>/g)].map((match) => match[1]);
     expect(headings).toEqual(skillGroups.map((group) => group.name));

@@ -41,9 +41,14 @@ export const SkillsSection = ({ today }: Props) => {
   return (
     <section aria-labelledby="skills-heading">
       <GlassCard className="flex flex-col gap-7 p-6 sm:p-10">
-        <h2 id="skills-heading" className="text-heading">
-          スキル
-        </h2>
+        <div className="flex items-baseline gap-3">
+          <h2 id="skills-heading" className="text-heading">
+            スキル
+          </h2>
+          <p lang="en" className="text-small font-bold tracking-label text-primary-text">
+            MENU
+          </p>
+        </div>
         <div className="grid gap-y-7 sm:grid-cols-2 sm:gap-x-10">
           {skillGroups.map((group) => (
             <div key={group.name} className="flex flex-col gap-2">
