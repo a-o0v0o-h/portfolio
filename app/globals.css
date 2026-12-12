@@ -86,6 +86,63 @@
   --animate-drift-5:
     drift-1 32s ease-in-out infinite alternate-reverse, morph 25s ease-in-out infinite;
 
+  /* 好きなもののバッジを押したときの動き */
+  --animate-like-dance: like-dance 700ms ease-in-out;
+  --animate-like-hop: like-hop 650ms ease-out;
+  --animate-like-squish: like-squish 650ms ease-in-out;
+  --animate-steam-1: steam 1100ms ease-out both;
+  --animate-steam-2: steam 1100ms ease-out 180ms both;
+  --animate-steam-3: steam 1100ms ease-out 90ms both;
+
+  @keyframes like-dance {
+    20% {
+      transform: rotate(-12deg) translateY(-3px);
+    }
+    45% {
+      transform: rotate(10deg) translateY(-5px);
+    }
+    70% {
+      transform: rotate(-6deg) translateY(-2px);
+    }
+  }
+  @keyframes like-hop {
+    15% {
+      transform: scale(1.08, 0.9);
+    }
+    40% {
+      transform: translateY(-12px) scale(0.95, 1.06);
+    }
+    65% {
+      transform: translateY(0) scale(1.06, 0.94);
+    }
+    82% {
+      transform: translateY(-4px);
+    }
+  }
+  @keyframes like-squish {
+    25% {
+      transform: scale(1.16, 0.84);
+    }
+    55% {
+      transform: scale(0.94, 1.08);
+    }
+    78% {
+      transform: scale(1.03, 0.97);
+    }
+  }
+  @keyframes steam {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scaleY(0.6);
+    }
+    35% {
+      opacity: 0.9;
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-16px) translateX(3px) scaleY(1.1);
+    }
+  }
   @keyframes drift-1 {
     to {
       transform: translate(62%, 43%) scale(1.15) rotate(40deg);

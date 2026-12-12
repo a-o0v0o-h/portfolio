@@ -43,12 +43,16 @@ describe('ProfileSection', () => {
     }
   });
 
-  it('好きなものは表の最後の行に、すべてバッジのリストで出す', () => {
+  it('好きなものは表の最後の行に、すべて押せるバッジのリストで出す', () => {
     expect(html).toMatch(
       /<dt [^>]*>好きなもの<\/dt><dd><ul [^>]*>(<li>.*?<\/li>)+<\/ul><\/dd><\/div><\/dl>/,
     );
-    for (const like of profile.likes) {
-      expect(html).toMatch(new RegExp(`<li><span [^>]*>${like}</span></li>`));
+    for (const { label } of profile.likes) {
+      expect(html).toMatch(
+        new RegExp(
+          `<li><button type="button"[^>]*><span [^>]*><span [^>]*>${label}</span></span></button></li>`,
+        ),
+      );
     }
   });
 

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
-import { Badge } from '@/components/badge';
 import { GlassCard } from '@/components/glassCard';
+import { LikeBadge } from '@/components/likeBadge';
 import { profile } from '@/data/profile';
 
 const rowClassName =
@@ -69,9 +69,9 @@ export const ProfileSection = () => {
             <dt className={labelClassName}>好きなもの</dt>
             <dd>
               <ul className="flex flex-wrap gap-2">
-                {profile.likes.map((like) => (
-                  <li key={like}>
-                    <Badge>{like}</Badge>
+                {profile.likes.map(({ label, motion }) => (
+                  <li key={label}>
+                    <LikeBadge label={label} motion={motion} />
                   </li>
                 ))}
               </ul>

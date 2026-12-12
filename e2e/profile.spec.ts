@@ -38,7 +38,7 @@ test('好きなものがすべてバッジで出て、カードからはみ出�
   const items = section.getByRole('definition').last().getByRole('listitem');
 
   await expect(section.getByRole('term').last()).toHaveText('好きなもの');
-  await expect(items).toHaveText(profile.likes);
+  await expect(items).toHaveText(profile.likes.map(({ label }) => label));
 
   const sectionBox = await section.boundingBox();
   expect(sectionBox).not.toBeNull();
