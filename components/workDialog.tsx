@@ -81,7 +81,7 @@ export const WorkDialog = ({
       }}
       className="m-auto w-full max-w-192 bg-transparent text-text backdrop:bg-text/40 max-md:mb-0 max-md:h-[85dvh] max-md:max-w-none md:mt-[max(1.5rem,calc(50dvh-330px))] md:px-16"
     >
-      <div className="relative flex flex-col gap-5 max-md:min-h-full rounded-card border border-glass-line bg-card/90 px-5 pt-17 pb-4 shadow-glass backdrop-blur-glass max-md:rounded-b-none md:px-8 md:pt-18 md:pb-8">
+      <div className="relative flex flex-col gap-5 max-md:min-h-full rounded-card border border-glass-line bg-card/90 px-5 pt-17 shadow-glass backdrop-blur-glass max-md:rounded-b-none md:px-8 md:pt-18 md:pb-8">
         <button
           type="button"
           aria-label="閉じる"
@@ -132,8 +132,8 @@ export const WorkDialog = ({
             </li>
           ))}
         </ul>
-        {/* スマホは下の段に並べ、PC は詳細の左右の外に出す */}
-        <div className="mt-auto flex items-center justify-between border-t border-glass-line pt-2 md:contents">
+        {/* スマホは下の段に並べ、説明が長くてもスクロールせずに押せるよう底に貼りつける。PC は詳細の左右の外に出す */}
+        <div className="sticky bottom-0 -mx-5 mt-auto flex items-center justify-between border-t border-glass-line bg-card px-5 pt-2 pb-4 md:contents">
           <button
             type="button"
             aria-label={`前の作品（${prevName}）`}

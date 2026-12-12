@@ -192,3 +192,15 @@ test('前後に移っても、詳細の上の端と前後のボタンの位置�
   }
   for (const position of positions) expect(position).toEqual(positions[0]);
 });
+
+test('画面が低くても、スクロールせずに前後のボタンを押せる', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 560 });
+  await page.getByRole('button', { name: cardName(works[0].name) }).click();
+  const dialog = page.getByRole('dialog');
+  for (const work of works) {
+    await expect(dialog).toHaveAccessibleName(work.name);
+    const next = dialog.getByRole('button', { name: /^次の作品/ });
+    await expect(next).toBeInViewport({ ratio: 1 });
+    await next.click();
+  }
+});
