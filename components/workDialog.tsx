@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { type RefObject } from 'react';
+import { type RefObject, useRef } from 'react';
 
 import { Badge } from '@/components/badge';
 import { type Work } from '@/data/works';
@@ -33,6 +33,9 @@ const Chevron = ({ direction }: { direction: 'left' | 'right' }) => (
   </svg>
 );
 
+// 縦のスクロールとまちがえないよう、横にはっきり動かしたときだけ移る
+const swipeDistance = 50;
+
 const moveButton =
   'flex size-12 flex-none cursor-pointer items-center justify-center rounded-full text-text hover:bg-accent/60 md:absolute md:top-1/2 md:-translate-y-1/2 md:border md:border-glass-line md:bg-card/90 md:shadow-glass md:backdrop-blur-glass';
 
@@ -47,6 +50,7 @@ export const WorkDialog = ({
   onNext,
 }: Props) => {
   const titleId = 'work-dialog-title';
+  const touchStart = useRef({ x: 0, y: 0 });
 
   return (
     // PC では左右に前後のボタンを出すため、dialog は透明な枠にして、中の白い地を詳細にする
@@ -59,6 +63,18 @@ export const WorkDialog = ({
       onKeyDown={(event) => {
         if (event.key === 'ArrowLeft') onPrev();
         if (event.key === 'ArrowRight') onNext();
+      }}
+      onTouchStart={(event) => {
+        const touch = event.touches[0];
+        touchStart.current = { x: touch.clientX, y: touch.clientY };
+      }}
+      onTouchEnd={(event) => {
+        const touch = event.changedTouches[0];
+        const dx = touch.clientX - touchStart.current.x;
+        const dy = touch.clientY - touchStart.current.y;
+        if (Math.abs(dx) < swipeDistance || Math.abs(dx) < Math.abs(dy) * 2) return;
+        if (dx < 0) onNext();
+        else onPrev();
       }}
       className="m-auto w-full max-w-192 bg-transparent text-text backdrop:bg-text/40 max-md:mb-0 max-md:max-w-none md:px-16"
     >

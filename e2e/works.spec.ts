@@ -141,3 +141,34 @@ test('詳細の中で、ボタンと ← → キーで前後の作品に移れ�
   await page.keyboard.press('ArrowLeft');
   await expect(dialog).toHaveAccessibleName(works[last].name);
 });
+
+test('スマホでは詳細を左右にスワイプして、前後の作品に移れる', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'スマホだけ');
+  await page.getByRole('button', { name: cardName(works[0].name) }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toHaveAccessibleName(works[0].name);
+
+  const swipe = (from: { x: number; y: number }, to: { x: number; y: number }) =>
+    dialog.evaluate(
+      (element, { from, to }) => {
+        const touch = (point: { x: number; y: number }) =>
+          new Touch({ identifier: 1, target: element, clientX: point.x, clientY: point.y });
+        element.dispatchEvent(
+          new TouchEvent('touchstart', { bubbles: true, touches: [touch(from)] }),
+        );
+        element.dispatchEvent(
+          new TouchEvent('touchend', { bubbles: true, changedTouches: [touch(to)] }),
+        );
+      },
+      { from, to },
+    );
+
+  await swipe({ x: 300, y: 600 }, { x: 100, y: 610 });
+  await expect(dialog).toHaveAccessibleName(works[1].name);
+  await swipe({ x: 100, y: 600 }, { x: 300, y: 590 });
+  await expect(dialog).toHaveAccessibleName(works[0].name);
+
+  // 縦に大きく動かしたときは、スクロールとみなして移らない
+  await swipe({ x: 300, y: 700 }, { x: 220, y: 300 });
+  await expect(dialog).toHaveAccessibleName(works[0].name);
+});
