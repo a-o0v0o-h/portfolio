@@ -30,14 +30,6 @@ npm run test:e2e -- --ui # 画面を見ながら動かす
 - 手元では開発用のサーバー（`npm run dev`）を立てて開く。すでに動いていればそれを使う
 - CI ではビルドしたもの（`npm run start`）を開く。落ちたときの記録は、Actions の `playwright-test-results` から見られる
 
-## SNS 用の画像
-
-SNS に貼ったときの画像（`app/opengraph-image.tsx`）には、サイトのキャプチャ（`public/images/og/`）を入れている。サイトの見た目が変わったら、`npm run dev` を立ててから撮り直す。
-
-```bash
-npm run og:capture
-```
-
 ## フォルダ
 
 - `app/` ページ
@@ -46,5 +38,5 @@ npm run og:capture
 - `e2e/` E2E のテスト（Playwright）
 - `data/` プロフィール・スキル・作ったものの定数（TypeScript）
 - `public/` 画像
-- `scripts/` 日本語の全角チェック・SNS 用の画像のキャプチャなど
+- `scripts/` 日本語の全角チェックなど
 - `.claude/skills/` Claude のスキル（`/portfolio-review` でブランチの変更をレビューする）

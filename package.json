@@ -13,8 +13,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test",
-    "og:capture": "node scripts/captureOgImage.mjs"
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "next": "16.5.1",

@@ -19,5 +19,5 @@ test('SNS に貼ったときのタイトル・説明・画像が出る', async (
   const { pathname, search } = new URL(image ?? '');
   const response = await request.get(`${pathname}${search}`);
   expect(response.ok()).toBe(true);
-  expect(response.headers()['content-type']).toBe('image/png');
+  expect(response.headers()['content-type']).toBe('image/jpeg');
 });
