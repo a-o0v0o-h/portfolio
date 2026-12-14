@@ -39,3 +39,4 @@ npm run test:e2e -- --ui # 画面を見ながら動かす
 - `data/` プロフィール・スキル・作ったものの定数（TypeScript）
 - `public/` 画像
 - `scripts/` 日本語の全角チェックなど
+- `.claude/skills/` Claude のスキル（`/portfolio-review` でブランチの変更をレビューする）
