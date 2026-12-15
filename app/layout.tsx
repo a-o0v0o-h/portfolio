@@ -23,9 +23,22 @@ const kosugiMaru = Kosugi_Maru({
   subsets: ['latin'],
 });
 
+const title = 'はらちゃん｜ポートフォリオ';
+const description = 'はらちゃんの自己紹介と、これまでに作ったもの。';
+
 export const metadata: Metadata = {
-  title: 'はらちゃん｜ポートフォリオ',
-  description: 'はらちゃんの自己紹介と、これまでに作ったもの。',
+  metadataBase: new URL('https://hara--0x0.vercel.app'),
+  title,
+  description,
+  openGraph: {
+    url: '/',
+    title,
+    description,
+    siteName: 'ポートフォリオ',
+    locale: 'ja_JP',
+    type: 'website',
+  },
+  twitter: { card: 'summary_large_image' },
 };
 
 const RootLayout = ({ children }: LayoutProps<'/'>) => {
