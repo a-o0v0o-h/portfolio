@@ -105,7 +105,9 @@ export const WorkDialog = ({
             <span aria-hidden="true">✕</span>
           </button>
         </div>
+        {/* 同じ img を使い回すと、次の画像が読み込まれるまで前の作品の画像が残るため、作品ごとに作りなおす */}
         <Image
+          key={work.id}
           src={work.image.src}
           alt={work.image.alt}
           width={1200}

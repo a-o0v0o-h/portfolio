@@ -110,6 +110,21 @@ test('カードを押すと詳細が開き、✕・Esc・（PC は）まわり�
   }
 });
 
+test('詳細を閉じて別の作品を開いても、前の作品の画像を使い回さない', async ({ page }) => {
+  const [first, second] = works;
+  const dialog = page.getByRole('dialog');
+
+  await page.getByRole('button', { name: cardName(first.name) }).click();
+  const before = await dialog.getByRole('img', { name: first.image.alt }).elementHandle();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+
+  await page.getByRole('button', { name: cardName(second.name) }).click();
+  await expect(dialog).toHaveAccessibleName(second.name);
+  expect(await before?.evaluate((image) => image.isConnected)).toBe(false);
+  await expect(dialog.getByRole('img', { name: second.image.alt })).toBeVisible();
+});
+
 test('公開している作品は、詳細のリンクから新しいタブで開ける', async ({ page, context }) => {
   // 外のサイトには実際につながず、開いたタブの行き先だけを確かめる
   await context.route(/^https:\/\/stellar-diary-neon\.vercel\.app\//, (route) =>
