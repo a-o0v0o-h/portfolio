@@ -106,6 +106,7 @@ export const WorkDialog = ({
           </button>
         </div>
         <Image
+          key={work.id}
           src={work.image.src}
           alt={work.image.alt}
           width={1200}
