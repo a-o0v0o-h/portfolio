@@ -14,3 +14,9 @@ test('いちばん下に、コピーライトのフッターが出て、横に�
   );
   expect(overflow).toBe(0);
 });
+
+test('フッターのリンクから、プライバシーポリシーが開く', async ({ page }) => {
+  await page.getByRole('contentinfo').getByRole('link', { name: 'プライバシーポリシー' }).click();
+  await expect(page).toHaveURL('/privacy');
+  await expect(page.getByRole('heading', { level: 1, name: 'プライバシーポリシー' })).toBeVisible();
+});
