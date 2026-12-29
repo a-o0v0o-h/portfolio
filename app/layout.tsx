@@ -27,7 +27,7 @@ const title = 'はらちゃん｜ポートフォリオ';
 const description = 'はらちゃんの自己紹介と、これまでに作ったもの。';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hara--0x0.vercel.app'),
+  metadataBase: new URL('https://hara-0x0.dev'),
   title,
   description,
   openGraph: {
