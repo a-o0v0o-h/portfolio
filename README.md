@@ -16,6 +16,18 @@ npm run test:e2e # Playwright で E2E を流す
 npm run format # Prettier で整える
 ```
 
+## 環境変数
+
+お問い合わせ（`/contact`）で使う。Vercel の Environment Variables に入れる。
+
+| 名前                             | 中身                                                                                 |
+| -------------------------------- | ------------------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile のサイトキー。ないとウィジェットを出さず、送れない              |
+| `TURNSTILE_SECRET_KEY`           | Turnstile のシークレットキー                                                         |
+| `NOTION_CONTACT_TOKEN`           | Notion のインテグレーションのトークン。「ポートフォリオ お問い合わせ」につないでおく |
+
+手元で送るところまで試すときは、Turnstile のテスト用のキー（サイトキー `1x00000000000000000000AA`、シークレット `1x0000000000000000000000000000000AA`）を `.env.local` に入れる。
+
 ## E2E
 
 Playwright で、PC（`pc`）とスマホ（`sp`）の幅でページを開いて確かめる。テストは `e2e/` に置く。

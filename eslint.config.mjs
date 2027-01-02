@@ -66,7 +66,7 @@ const eslintConfig = defineConfig([
           alphabetize: { order: 'asc', caseInsensitive: true },
         },
       ],
-      'no-console': 'warn',
+      'no-console': ['warn', { allow: ['error'] }],
       'portfolio/full-width': 'error',
     },
   },
