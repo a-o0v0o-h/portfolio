@@ -10,8 +10,10 @@ describe('SiteFooter', () => {
     expect(html).toContain('© 2026 hara-chan');
   });
 
-  it('プライバシーポリシーへのリンクを出す', () => {
+  it('プライバシーポリシーとお問い合わせへのリンクを、この順に出す', () => {
     const html = renderToStaticMarkup(<SiteFooter />);
-    expect(html).toMatch(/<a [^>]*href="\/privacy"[^>]*>プライバシーポリシー<\/a>/);
+    expect(html).toMatch(
+      /<a [^>]*href="\/privacy"[^>]*>プライバシーポリシー<\/a><a [^>]*href="\/contact"[^>]*>お問い合わせ<\/a>/,
+    );
   });
 });

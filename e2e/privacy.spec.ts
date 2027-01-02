@@ -8,7 +8,7 @@ test('プライバシーポリシーに、広告と Cookie と無効にする方
   expect(response?.ok()).toBe(true);
   await expect(page).toHaveTitle('プライバシーポリシー｜はらちゃん');
   await expect(page.getByRole('heading', { level: 2, name: '広告について' })).toBeVisible();
-  await expect(page.getByRole('main')).toContainText('Google AdSense');
+  await expect(page.getByRole('main')).toContainText('第三者配信事業者');
   await expect(page.getByRole('main')).toContainText('Cookie');
   await expect(page.getByRole('link', { name: 'Google の広告設定' })).toHaveAttribute(
     'href',
@@ -18,6 +18,13 @@ test('プライバシーポリシーに、広告と Cookie と無効にする方
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(overflow).toBe(0);
+});
+
+test('プライバシーポリシーに、お問い合わせで受け取るものが出る', async ({ page }) => {
+  await page.goto('/privacy');
+
+  const section = page.getByRole('region', { name: 'お問い合わせについて' });
+  await expect(section).toContainText('メールアドレス');
 });
 
 test('トップへ戻るリンクで、トップが開く', async ({ page }) => {
