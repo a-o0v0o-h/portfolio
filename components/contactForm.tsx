@@ -1,16 +1,21 @@
 'use client';
 
 import Link from 'next/link';
-import { useActionState } from 'react';
+import { useActionState, useState } from 'react';
 
 import { sendContactForm } from '@/app/contact/actions';
 import { TurnstileWidget } from '@/components/turnstileWidget';
-import { type ContactErrors, type ContactState, type ContactValues } from '@/lib/contact';
+import {
+  type ContactErrors,
+  type ContactState,
+  type ContactTextKey,
+  type ContactValues,
+} from '@/lib/contact';
 
 type FieldProps = {
-  name: keyof ContactValues;
+  name: ContactTextKey;
   label: string;
-  note: string;
+  required?: boolean;
   values?: ContactValues;
   errors?: ContactErrors;
   multiline?: boolean;
@@ -24,7 +29,7 @@ const fieldClassName =
 const Field = ({
   name,
   label,
-  note,
+  required = false,
   values,
   errors,
   multiline = false,
@@ -45,7 +50,7 @@ const Field = ({
     <div className="flex flex-col gap-2">
       <label htmlFor={id} className="flex items-baseline gap-2">
         {label}
-        <span className="text-small text-text-sub">{note}</span>
+        {required && <span className="text-small text-text-sub">必須</span>}
       </label>
       {multiline ? (
         <textarea {...shared} rows={8} className={`${fieldClassName} min-h-40`} />
@@ -74,11 +79,12 @@ const initialState: ContactState = { status: 'idle' };
 
 export const ContactForm = ({ siteKey }: Props) => {
   const [state, formAction, pending] = useActionState(sendContactForm, initialState);
+  const [wantsReply, setWantsReply] = useState(false);
 
   if (state.status === 'sent') {
     return (
       <div role="status" className="flex flex-col gap-4">
-        <p>送りました。ありがとうございます。</p>
+        <p>送信しました。ありがとうございます。</p>
         <Link
           href="/"
           className="inline-flex min-h-11 items-center self-start text-primary-text underline underline-offset-4"
@@ -94,24 +100,29 @@ export const ContactForm = ({ siteKey }: Props) => {
 
   return (
     <form action={formAction} noValidate className="flex flex-col gap-6">
-      <Field
-        name="name"
-        label="名前"
-        note="任意"
-        values={values}
-        errors={errors}
-        autoComplete="name"
-      />
-      <Field
-        name="email"
-        label="メールアドレス"
-        note="任意・返事がほしいときだけ"
-        values={values}
-        errors={errors}
-        type="email"
-        autoComplete="email"
-      />
-      <Field name="body" label="内容" note="必須" values={values} errors={errors} multiline />
+      <Field name="name" label="名前" values={values} errors={errors} autoComplete="name" />
+      <Field name="body" label="内容" required values={values} errors={errors} multiline />
+      <label className="flex min-h-12 cursor-pointer items-center gap-3 self-start">
+        <input
+          type="checkbox"
+          name="wantsReply"
+          checked={wantsReply}
+          onChange={(event) => setWantsReply(event.target.checked)}
+          className="size-5 cursor-pointer accent-primary"
+        />
+        お返事が必要な場合はチェックしてください
+      </label>
+      {wantsReply && (
+        <Field
+          name="email"
+          label="メールアドレス"
+          required
+          values={values}
+          errors={errors}
+          type="email"
+          autoComplete="email"
+        />
+      )}
       {siteKey && (
         <TurnstileWidget siteKey={siteKey} resetSignal={state.status === 'failed' ? state : null} />
       )}
@@ -123,10 +134,16 @@ export const ContactForm = ({ siteKey }: Props) => {
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex min-h-12 cursor-pointer items-center justify-center self-start rounded-full border border-glass-line/60 bg-primary/94 px-8 text-on-primary shadow-button disabled:cursor-wait disabled:opacity-70"
+        className="inline-flex min-h-12 cursor-pointer items-center justify-center self-center rounded-full border border-glass-line/60 bg-primary/94 px-8 text-on-primary shadow-button disabled:cursor-wait disabled:opacity-70"
       >
-        {pending ? '送っています…' : '送る'}
+        {pending ? '送信しています…' : '送信'}
       </button>
+      <Link
+        href="/"
+        className="-mt-2 inline-flex min-h-11 items-center self-center text-primary-text underline underline-offset-4"
+      >
+        トップへ戻る
+      </Link>
     </form>
   );
 };

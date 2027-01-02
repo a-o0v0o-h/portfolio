@@ -16,15 +16,26 @@ const formDataOf = (entries: Record<string, string>) => {
   return formData;
 };
 
-const valid = { name: '', email: '', body: 'お仕事のご相談です' };
+const valid = { name: '', body: 'お仕事のご相談です', wantsReply: false, email: '' };
+const replyWanted = { ...valid, wantsReply: true, email: 'hara@example.com' };
 
 describe('contactValuesOf', () => {
   it('前後の空白を落として、ないものは空にする', () => {
     expect(contactValuesOf(formDataOf({ name: ' はら ', body: '\n相談です\n' }))).toEqual({
       name: 'はら',
-      email: '',
       body: '相談です',
+      wantsReply: false,
+      email: '',
     });
+  });
+
+  it('返事がほしいにチェックがあるときだけ、メールアドレスを受け取る', () => {
+    const entries = { body: '相談です', email: ' hara@example.com ' };
+    expect(contactValuesOf(formDataOf({ ...entries, wantsReply: 'on' }))).toMatchObject({
+      wantsReply: true,
+      email: 'hara@example.com',
+    });
+    expect(contactValuesOf(formDataOf(entries))).toMatchObject({ wantsReply: false, email: '' });
   });
 });
 
@@ -51,16 +62,22 @@ describe('contactErrorsOf', () => {
     });
   });
 
+  it('返事がほしいのにメールアドレスがないと、エラーを出す', () => {
+    expect(contactErrorsOf({ ...replyWanted, email: '' })).toEqual({
+      email: 'メールアドレスを入れてください。',
+    });
+  });
+
   it('メールアドレスの形がちがうと、エラーを出す', () => {
-    expect(contactErrorsOf({ ...valid, email: 'hara@example.com' })).toEqual({});
-    expect(contactErrorsOf({ ...valid, email: 'hara@example' })).toEqual({
+    expect(contactErrorsOf(replyWanted)).toEqual({});
+    expect(contactErrorsOf({ ...replyWanted, email: 'hara@example' })).toEqual({
       email: 'メールアドレスの形をたしかめてください。',
     });
   });
 
   it('メールアドレスが長すぎると、エラーを出す', () => {
     const email = `${'a'.repeat(emailLimit - '@example.com'.length + 1)}@example.com`;
-    expect(contactErrorsOf({ ...valid, email })).toEqual({
+    expect(contactErrorsOf({ ...replyWanted, email })).toEqual({
       email: 'メールアドレスの形をたしかめてください。',
     });
   });
@@ -78,8 +95,9 @@ describe('sendContact', () => {
     const deps = depsOf();
     const formData = formDataOf({
       name: 'はら',
-      email: 'hara@example.com',
       body: '相談です',
+      wantsReply: 'on',
+      email: 'hara@example.com',
       'cf-turnstile-response': 'token',
     });
 
@@ -95,14 +113,14 @@ describe('sendContact', () => {
 
   it('入力にエラーがあると、確かめも送りもせず、入れたものとエラーを返す', async () => {
     const deps = depsOf();
-    const formData = formDataOf({ name: 'はら', email: 'hara', body: '' });
+    const formData = formDataOf({ name: 'はら', body: '', wantsReply: 'on', email: 'hara' });
 
     await expect(sendContact(formData, deps)).resolves.toEqual({
       status: 'invalid',
-      values: { name: 'はら', email: 'hara', body: '' },
+      values: { name: 'はら', body: '', wantsReply: true, email: 'hara' },
       errors: {
-        email: 'メールアドレスの形をたしかめてください。',
         body: '内容を入れてください。',
+        email: 'メールアドレスの形をたしかめてください。',
       },
     });
     expect(deps.verifyToken).not.toHaveBeenCalled();
@@ -113,7 +131,7 @@ describe('sendContact', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     const deps = depsOf({ verifyToken: vi.fn(() => Promise.resolve(false)) });
 
-    await expect(sendContact(formDataOf(valid), deps)).resolves.toEqual({
+    await expect(sendContact(formDataOf({ body: valid.body }), deps)).resolves.toEqual({
       status: 'failed',
       values: valid,
     });
@@ -125,7 +143,7 @@ describe('sendContact', () => {
     const error = new Error('Notion にページを作れませんでした: 500');
     const deps = depsOf({ createPage: vi.fn(() => Promise.reject(error)) });
 
-    await expect(sendContact(formDataOf(valid), deps)).resolves.toEqual({
+    await expect(sendContact(formDataOf({ body: valid.body }), deps)).resolves.toEqual({
       status: 'failed',
       values: valid,
     });

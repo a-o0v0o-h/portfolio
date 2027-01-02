@@ -6,11 +6,14 @@ export const bodyLimit = 2000;
 
 export type ContactValues = {
   name: string;
-  email: string;
   body: string;
+  wantsReply: boolean;
+  email: string;
 };
 
-export type ContactErrors = Partial<Record<keyof ContactValues, string>>;
+export type ContactTextKey = 'name' | 'body' | 'email';
+
+export type ContactErrors = Partial<Record<ContactTextKey, string>>;
 
 export type ContactState =
   | { status: 'idle' }
@@ -33,24 +36,33 @@ const textOf = (formData: FormData, key: string) => {
   return typeof value === 'string' ? value : '';
 };
 
-export const contactValuesOf = (formData: FormData): ContactValues => ({
-  name: textOf(formData, 'name').trim(),
-  email: textOf(formData, 'email').trim(),
-  body: textOf(formData, 'body').trim(),
-});
+export const contactValuesOf = (formData: FormData): ContactValues => {
+  const wantsReply = formData.get('wantsReply') === 'on';
+  return {
+    name: textOf(formData, 'name').trim(),
+    body: textOf(formData, 'body').trim(),
+    wantsReply,
+    email: wantsReply ? textOf(formData, 'email').trim() : '',
+  };
+};
 
 export const contactErrorsOf = (values: ContactValues): ContactErrors => {
   const errors: ContactErrors = {};
   if (length(values.name) > nameLimit) {
     errors.name = `名前は ${nameLimit} 文字までにしてください。`;
   }
-  if (length(values.email) > emailLimit || (values.email && !emailPattern.test(values.email))) {
-    errors.email = 'メールアドレスの形をたしかめてください。';
-  }
   if (!values.body) {
     errors.body = '内容を入れてください。';
   } else if (length(values.body) > bodyLimit) {
     errors.body = `内容は ${bodyLimit} 文字までにしてください。`;
+  }
+  if (values.wantsReply && !values.email) {
+    errors.email = 'メールアドレスを入れてください。';
+  } else if (
+    length(values.email) > emailLimit ||
+    (values.email && !emailPattern.test(values.email))
+  ) {
+    errors.email = 'メールアドレスの形をたしかめてください。';
   }
   return errors;
 };
@@ -67,7 +79,8 @@ export const sendContact = async (formData: FormData, deps: ContactDeps): Promis
       console.error('Turnstile で確かめられませんでした');
       return { status: 'failed', values };
     }
-    await deps.createPage({ ...values, receivedAt: deps.now().toISOString() });
+    const { name, email, body } = values;
+    await deps.createPage({ name, email, body, receivedAt: deps.now().toISOString() });
     return { status: 'sent' };
   } catch (error) {
     console.error(error);
