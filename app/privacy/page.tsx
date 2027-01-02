@@ -23,8 +23,7 @@ const Privacy = () => {
               広告について
             </h2>
             <p>
-              このサイトでは Google AdSense を利用しています。Google
-              などの第三者配信事業者は、Cookie
+              このサイトでは、Google などの第三者配信事業者が、Cookie
               を使って、このサイトやほかのサイトへの過去のアクセスにもとづいた広告を表示します。
             </p>
             <p>
@@ -39,7 +38,20 @@ const Privacy = () => {
               をごらんください。
             </p>
           </section>
-          <p className="text-small text-text-sub">2026 年 12 月 29 日 制定</p>
+          <section aria-labelledby="contact" className="flex flex-col gap-3">
+            <h2 id="contact" className="text-large">
+              お問い合わせについて
+            </h2>
+            <p>
+              <Link href="/contact" className={linkClassName}>
+                お問い合わせ
+              </Link>
+              では、名前と内容、お返事が必要な場合はメールアドレスを受け取ります。受け取ったものはお返事のためだけに使い、法令にもとづく場合をのぞいて、ほかの人に渡しません。
+            </p>
+          </section>
+          <p className="text-small text-text-sub">
+            2026 年 12 月 29 日 制定・2027 年 1 月 2 日 改定
+          </p>
           <Link
             href="/"
             className={`inline-flex min-h-11 items-center self-start ${linkClassName}`}
